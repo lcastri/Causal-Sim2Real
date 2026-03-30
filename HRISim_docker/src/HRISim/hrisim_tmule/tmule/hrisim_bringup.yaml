@@ -39,13 +39,9 @@ init_cmd: |
 
   # Gazebo arguments
   export_default WORLD "INB_3floor"
-  export_default MAP_X_MIN "-12.5"
-  export_default MAP_X_MAX "18.5"
-  export_default MAP_Y_MIN "-3.5"
-  export_default MAP_Y_MAX "6.2"
 
   # export_default MAP "$HOME/.pal/tiago_maps/configurations/$WORLD"
-  export_default GAZEBO_GUI "true"
+  export_default GAZEBO_GUI "false"
   export_default MAX_STEP_SIZE "0.001"
   export_default REAL_TIME_UPDATE_RATE "0"
 
@@ -72,7 +68,7 @@ init_cmd: |
   export_default PRED_STEP "0.1"
 
   # Recording arguments
-  export_default DTOD "POSTER"
+  export_default DTOD "BUFFET"
   export_default BAGNAME "EXP_CAUSAL_$DTOD"
 
 windows:
@@ -129,8 +125,8 @@ windows:
         rosparam set /hrisim/abort_time_threshold $ABORT_TIME_THRESHOLD && \
         roscd hrisim_plans/scripts && \
         # python TIAGo_exploration_plan.py
-        # python TIAGo_noncausal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
-        python TIAGo_causal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
+        python TIAGo_noncausal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
+        # python TIAGo_causal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
   # - name: data
   #   tags: ['exp']
   #   panes:

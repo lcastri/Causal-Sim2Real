@@ -78,4 +78,4 @@ for metric_type, metric_list in metrics.items():
     print(metric_type)
     for metric_name in metric_list:
         data = eval(metric_type)  # Get the data dictionary dynamically
-        plot_boxplot_with_p_value(data, metric_name, "m", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)
+        plot_boxplot_with_p_value(data, metric_name, "Completion Ratio", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)

@@ -292,7 +292,7 @@ def get_significance(p):
         return "*"
     return "n.s."  # Not significant
 
-def plot_stacked_bar(metrics_dict, title, ylabel, xTickLabel, bar_width=0.1, offset=0.01, figsize=(10, 8), fontsize=20, showSubclass = False, step = 10, tod = None, outdir=None, noPerc=False):
+def plot_stacked_bar(metrics_dict, title, ylabel, xTickLabel, bar_width=0.1, offset=0.01, figsize=(10, 8), fontsize=25, showSubclass = False, step = 10, tod = None, outdir=None, noPerc=False):
     # Categories and components
     categories = list(metrics_dict.keys())
     components = list(metrics_dict[categories[0]].keys())
@@ -367,7 +367,7 @@ def plot_stacked_bar(metrics_dict, title, ylabel, xTickLabel, bar_width=0.1, off
 
     # Configure x-axis and labels
     ax.set_xticks(x_ticks)
-    ax.set_xticklabels([xTickLabel[cat] for cat in categories], fontsize=fontsize)
+    ax.set_xticklabels([xTickLabel[cat] for cat in categories], fontsize=23)
     ax.tick_params(axis='y', labelsize=fontsize)
 
     ax.set_ylabel(ylabel, fontsize=fontsize)

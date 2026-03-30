@@ -4505,7 +4505,7 @@
       <adddest name="c16"        p="0" std="0"/>
     </time>
     <!-- POSTER -->
-    <time name="POSTER" duration="86400" >
+    <time name="POSTER" duration="30" >
       <adddest name="r1"         p="0" std="0"/>
       <adddest name="r2"         p="0.05" std="0"/>
       <adddest name="c12"        p="0" std="0"/>
@@ -4520,7 +4520,7 @@
       <adddest name="c16"        p="0.2" std="0" />
     </time>
     <!-- BUFFET -->
-    <!-- <time name="BUFFET" duration="86400" >
+    <time name="BUFFET" duration="86400" >
       <adddest name="r1"         p="0.05" std="0"/>
       <adddest name="r2"         p="0.05" std="0"/>
       <adddest name="c12"        p="0.2" std="0"/>
@@ -4533,7 +4533,7 @@
       <adddest name="c4"         p="0" std="0" />
       <adddest name="c5"         p="0" std="0" />
       <adddest name="c16"        p="0" std="0" />
-    </time> -->
+    </time>
     <!-- OFF -->
     <!-- <time name="OFF" duration="1200" >
       <adddest name="r1"         p="0.01" std="0"/>
