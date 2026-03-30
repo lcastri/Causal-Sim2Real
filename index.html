@@ -161,44 +161,55 @@
     <div class="container is-max-desktop">
       <h2 class="title is-4">Onboard Causal Framework</h2>
       <div class="content has-text-justified">
-          <div class="content has-text-justified">
-            <p> This end-to-end framework was adapted from the original 
-                <a href="https://lcastri.github.io/PeopleFlow/" target="_blank">Causality-based Decision-Making Framework</a>. 
-                The core of the latter consists of three interconnected pipelines: data extraction, learning, and inference.
-            </p> 
-            <p>
-              <img src="static/images/causal-inference-approach.png" alt="Causal Decision-Making Framework" style="width: 100%;">
-            </p>
-            <h3 class="title is-6">Data Extraction Pipeline</h3>
-            <p>
-              The data extraction pipeline continuously gathers information about the robot, humans, and contextual factors from the environment. 
-              The collected data is then preprocessed through subsampling to manage volume and discretisation to prepare it for the learning 
-              and inference components. For real-time inference, data is processed and used directly without being stored.          
-            </p>
-            <h3 class="title is-6">Learning Pipeline</h3>
-            <p>
-              The learning pipeline is responsible for discovering the underlying causal relationships from the processed data and then 
-              learning the parameters of the model. It uses a causal discovery method, such as J-PCMCI+
-              (from <img src="static/images/causalflow-icon-color.png" alt="CausalFlow icon" style="height: 23px; vertical-align: middle;"> 
-              <a href="https://github.com/lcastri/causalflow" target="_blank" class="mylink">CausalFlow</a>), 
-              to identify the causal structure from time-series data containing contextual variables and a 
-              Maximum Likelihood Estimation (MLE) to estimate the conditional probability distributions 
-              for each node in the discovered causal graph.
-            </p>
-            <h3 class="title is-6">Inference Pipeline</h3>
-            <p>
-              The inference pipeline enables the robot to make decisions by using the learned causal model to evaluate its actions. 
-              When assigned a task, the robot formulates a query as a causal intervention, such as, 
-              <i>"What if I go to the delivery point now at velocity v?"</i>. The pipeline then estimates the expected outcomes, 
-              specifically the battery consumption and people density. These estimates are incorporated into a heuristic that guides the 
-              A* algorithm to find an optimal path and decide whether to execute or abort the task.
-            </p>
-          </div>
-      </div>
-      <h2 class="title is-4">From Simulation to Real-World via Data-Efficient Update</h2>
-      <div class="content has-text-justified">
         <div class="content has-text-justified">
-           
+          <p> This end-to-end framework was adapted from the original 
+              <a href="https://lcastri.github.io/PeopleFlow/" target="_blank">Causality-based Decision-Making Framework</a>. 
+              The core of the latter consists of three interconnected pipelines: data extraction, learning, and inference.
+          </p> 
+          <p>
+            <img src="static/images/causal-inference-approach.png" alt="Causal Decision-Making Framework" style="width: 100%;">
+          </p>
+          <p>
+            <b>Data Extraction Pipeline:</b> The data extraction pipeline continuously gathers information about the robot, humans, and contextual factors from the environment. 
+            The collected data is then preprocessed through subsampling to manage volume and discretisation to prepare it for the learning 
+            and inference components. For real-time inference, data is processed and used directly without being stored.          
+          </p>
+          <p>
+            <b>Learning Pipeline:</b> The learning pipeline is responsible for discovering the underlying causal relationships from the processed data and then 
+            learning the parameters of the model. It uses a causal discovery method, such as J-PCMCI+
+            (from <img src="static/images/causalflow-icon-color.png" alt="CausalFlow icon" style="height: 23px; vertical-align: middle;"> 
+            <a href="https://github.com/lcastri/causalflow" target="_blank" class="mylink">CausalFlow</a>), 
+            to identify the causal structure from time-series data containing contextual variables and a 
+            Maximum Likelihood Estimation (MLE) to estimate the Conditional Probability Distributions (CPDs) 
+            for each node in the discovered causal graph.
+          </p>
+          <p>
+            <b>Inference Pipeline:</b> The inference pipeline enables the robot to make decisions by using the learned causal model to evaluate its actions. 
+            When assigned a task, the robot formulates a query as a causal intervention, such as, 
+            <i>"What if I go to the delivery point now at velocity v?"</i>. The pipeline then estimates the expected outcomes, 
+            specifically the battery consumption and people density. These estimates are incorporated into a heuristic that guides the 
+            A* algorithm to find an optimal path and decide whether to execute or abort the task.
+          </p>
+          <h3 class="title is-6">Simulation-Based Learning</h3>
+          <p>
+            To facilitate rapid deployment, our framework leverages the concept of <b>causal structural invariance</b>. 
+            The core assumption is that high-level causal mechanisms learnt in simulation remain valid in the real world, even though specific internal parameters, 
+            such as exact probabilities of congestion or battery discharge rates, are environment-dependent. 
+            To learn this invariant structure safely and efficiently, we utilise the 
+            <a href="https://github.com/lcastri/PeopleFlow" target="_blank" class="mylink">PeopleFlow</a> simulator to model context-driven human-robot spatial interactions 
+             alongside the robot's internal dynamics, such as battery consumption influenced by velocity and unexpected obstacles.
+          </p>
+          <h3 class="title is-6">Real-World Adaptation via Data-Efficient Update</h3>
+          <p>
+            To transfer the simulation-trained causal model to the real world, we adopt a data-efficient fine-tuning strategy. 
+            We equip the physical robot with the invariant causal graph already learnt in simulation. 
+          </p>
+          <p>
+            The robot then undergoes a brief observational phase to record real-world contextual drivers (e.g., location, time) and their resulting effects on system variables (e.g., actual crowd density). 
+            Because the causal dependencies are already fixed by the invariant graph, we skip the computationally expensive structure learning phase. 
+            Instead, we perform a rapid <b>parameter update</b> using MLE on this limited real-world data to recalibrate the CPDs. 
+            This allows the robot to immediately adapt to the specific crowd behaviours of its new physical venue with minimal effort.
+          </p>
         </div>
       </div>
     </div>
