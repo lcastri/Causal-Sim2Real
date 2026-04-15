@@ -11,9 +11,7 @@ Twenty participants took part in the data collection for the learning pipeline o
 
 #### Learning
 
-<video controls width="640">
-	<source src="https://raw.githubusercontent.com/lcastri/causal-sim2real/website/static/videos/S1-learning-screen.mp4" type="video/mp4">
-</video>
+<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S1-learning-screen.gif" alt="S1 learning" style="max-width:100%; height:auto;">
 
 The data collected during the poster session was used to update the conditional probability distributions of the causal model. The corridor waypoints used in the experiment had higher people density than other areas.
 
@@ -50,9 +48,7 @@ The causal approach correctly identified the corridor as congested and chose a l
 
 #### Learning
 
-<video controls width="640">
-	<source src="https://raw.githubusercontent.com/lcastri/causal-sim2real/website/static/videos/S2-learning-screen.mp4" type="video/mp4">
-</video>
+<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S2-learning-screen.gif" alt="S2 learning" style="max-width:100%; height:auto;">
 
 Data from the social event (kitchen) was used to further update the model. The kitchen waypoint showed a higher concentration of people.
 
