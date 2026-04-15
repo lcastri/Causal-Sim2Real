@@ -53,41 +53,41 @@
             <div class="column has-text-centered">
               <div class="publication-links">
                 <!-- ArXiv abstract Link -->
-                <span class="link-block">
+                <!-- <span class="link-block">
                   <a href="https://arxiv.org/abs/2504.11901" target="_blank" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="ai ai-arxiv"></i>
                     </span>
                     <span>arXiv</span>
                   </a>
-                </span>
+                </span> -->
                 <!-- PDF link -->
-                <span class="link-block">
+                <!-- <span class="link-block">
                   <a href="https://arxiv.org/pdf/2504.11901" target="_blank" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fas fa-file-pdf"></i>
                     </span>
                     <span>Paper</span>
                   </a>
-                </span>
+                </span> -->
                 <!-- Github link -->
-                <span class="link-block">
+                <!-- <span class="link-block">
                   <a href="https://github.com/lcastri/causal-sim2real" target="_blank" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fab fa-github"></i>
                     </span>
                     <span>causal-sim2real</span>
                   </a>
-                </span>
+                </span> -->
                 <!-- Zenodo link -->
-                <span class="link-block">
+                <!-- <span class="link-block">
                   <a href="https://zenodo.org/records/10844902" target="_blank" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="ai ai-zenodo"></i>
                     </span>
                     <span>Dataset</span>
                   </a>
-                </span>
+                </span> -->
               </div>
             </div>
           </div>
@@ -130,7 +130,7 @@
                 <div class="content has-text-justified">
                   <h2 class="title is-4">Challenge ⚠️</h2>
                   <p>
-                    Causal inference has emerged as a powerful paradigm enabling robots to make safe, efficient decisions by reasoning about the ``why'' behind events. It requires extensive data collection process to identify underlying relationships, which is often <b>safety-critical and time-prohibitive</b> on physical hardware. 
+                    Causal inference requires extensive data collection process to identify underlying relationships, which is often <b>safety-critical and time-prohibitive</b> on physical hardware. 
                     <br><br>
                     In human-populated settings like hospitals or warehouses, long-term data collection is impractical, yet users expect robots to be immediately functional. Conventional "black-box" sim-to-real methods often fail because they rely on statistical correlations that change between environments.
                   </p>
@@ -157,7 +157,7 @@
 
   <section class="section">
     <div class="container is-max-desktop">
-      <h2 class="title is-4">Onboard Causal Framework</h2>
+      <h2 class="title is-4">Causal Robot Framework</h2>
       <div class="content has-text-justified">
         <div class="content has-text-justified">
           <p> This end-to-end framework was adapted from the original 
@@ -165,7 +165,7 @@
               The core of the latter consists of three interconnected pipelines: data extraction, learning, and inference.
           </p> 
           <p>
-            <img src="static/images/causal-inference-approach.png" alt="Causal Decision-Making Framework" style="width: 100%;">
+            <img src="static/images/causal-inference-approach.svg" alt="Causal Decision-Making Framework" style="width: 100%;">
           </p>
           <p>
             <b>Data Extraction Pipeline:</b> The data extraction pipeline continuously gathers information about the robot, humans, and contextual factors from the environment. 
@@ -208,6 +208,160 @@
             Instead, we perform a rapid <b>parameter update</b> using MLE on this limited real-world data to recalibrate the CPDs. 
             This allows the robot to immediately adapt to the specific crowd behaviours of its new physical venue with minimal effort.
           </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hero is-small is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full">
+          <h2 class="title is-4">Experimental Setup</h2>
+          <div class="content">
+            <p>
+            This section details the experimental setup that we employ in our simulation and real-world evaluation strategies.
+            <br><br>
+            <b>Objective:</b> To evaluate the framework's navigation performance in simulation and reality, alongside its sim-to-real adaptability and real-time viability on a TIAGo robot.
+            <br><br>
+            <b>Scenarios:</b> We evaluate two social contexts that exhibit distinct human spatial behaviours:
+            <ul>
+              <li><b>Poster Session (S1):</b> Participants queuing in a corridor to view posters.</li>
+              <li><b>Buffet Event (S2):</b> Small groups gathering in a kitchen area to converse, creating irregular, dense obstacles.</li>
+            </ul>
+            In both scenarios, the robot must navigate through the context-dependent crowds to reach a designated goal.
+            <br><br>
+            <b>Baseline Method:</b> The standard ROS~1 <code>move_base</code>, using an A<sup>*</sup> global planner with shortest-path heuristic for high-level routing, and TIAGo's default <code>TEB</code> local planner for reactive obstacle avoidance. Max linear speed $0.5$~m/s.
+            <br><br>
+            <b>Hypotheses:</b>
+            <ul>
+              <li><b>Effectiveness:</b> The system yields safer paths and higher task success rates than the baseline across both simulated and physical environments.</li>
+              <li><b>Adaptability:</b> The framework adapts to the real world via invariant causal structure transfer.</li>
+              <li><b>Efficiency:</b> The system is efficient, utilising a light-data parameter update process for rapid real-world adaptation and performing causal inference fast enough for real-time onboard execution.</li>
+            </ul>
+            <b>Metrics:</b> Task Success (binary), Safety (human-robot proxemics compliance), Run time (inference latency).
+          </div>
+        </div>
+  </section>
+
+  <section class="section hero is-small">
+    <div class="container is-max-desktop">
+      <h2 class="title is-4">Learning the Causal Model</h2>
+      <div class="content">
+        <p>
+          Before deploying the robot in the real world, we first needed to teach it how different environmental factors interact and influence one another. 
+          To do this safely and efficiently, we collected data using the <b>PeopleFlow</b> simulator across two distinct social scenarios: a structured poster session and a dynamic buffet event.
+        </p>
+            
+        <h3 class="title is-6">The Causal Hypothesis</h3>
+        <p>
+          We hypothesised an underlying "invariant causal structure" that governs these human-shared environments. In simple terms, we expected the following chain of cause-and-effect:
+        </p>
+        <ul>
+          <li><b>Context &#10145; crowds:</b> The specific <i>Time slot (T)</i> and <i>Waypoint (W)</i> determine the <i>People Density (D)</i>.</li>
+          <li><b>Crowds and obstacles &#10145; speed:</b> The local density of people, along with unexpected <i>Obstacles (O)</i>, directly influences the robot's <i>Speed (S)</i>.</li>
+          <li><b>Speed and obstacles &#10145; energy:</b> The robot's speed and the avoidance maneuvers caused by obstacles ultimately determine its <i>Battery Depletion (L)</i>.</li>
+        </ul>
+            
+        <h3 class="title is-6">From Raw Data to Causal Graph</h3>
+      </div>
+      <div class="columns">
+        <div class="column is-half">
+          <p>
+            To validate this structure, we let the robot navigate the simulated environments for an hour using a standard baseline planner during the poster and buffet events. 
+            During this time, we continuously recorded its internal state (speed and battery) alongside contextual data (time, location, and obstacles). 
+          </p>
+          <p>
+            We then fed this time-series data into the J-PCMCI+ causal discovery algorithm via <img src="static/images/causalflow-icon-color.png" alt="CausalFlow icon" style="height: 23px; vertical-align: middle;"> 
+            <a href="https://github.com/lcastri/causalflow" target="_blank" class="mylink">CausalFlow</a>, which confirmed our hypothesised causal relationships.
+          </p>
+        </div>
+        <div class="column is-half">
+          <img src="static/images/exp-cm-ts-nolag.svg" alt="Causal Graph" style="max-width: 100%; height: auto;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hero is-small">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full">
+
+          <h2 class="title is-4">Simulation Experiments</h2>
+          <div class="content">
+            <p>
+              Before deploying to the physical robot, we rigorously tested our causal framework in the <b>PeopleFlow</b> simulator. In both the poster session (<b>S1</b>) and the buffet event (<b>S2</b>), we aimed to validate two main capabilities: how well the robot navigates around dynamic crowds, and how accurately it predicts its internal state (like battery drain).
+            </p>
+          </div>
+
+          <h3 class="title is-6">Navigation Performance</h3>
+          <div class="content">
+            <p>
+              We evaluated the system across 200 navigation tasks per scenario. The causal framework showcased massive improvements over the baseline:
+            </p>
+            <ul>
+              <li><b>Task Success:</b> In the poster session, the causal planner bumped the success rate from 41.5% to <b>93.5%</b>. In the highly chaotic buffet scenario, the baseline failed 80% of the time, while our causal approach maintained an <b>88%</b> success rate.</li>
+              <li><b>Completion Rate:</b> Even when the baseline failed, it usually did so midway through the route (achieving median completion rates of just 55% in S1 and 42% in S2). In contrast, our causal approach consistently navigated the entire path, achieving a perfect median completion rate of <b>100%</b> in both scenarios.</li>
+              <li><b>Social Safety:</b> The baseline consistently invaded humans' "<b>Social</b>" space. Because our framework anticipates crowds and avoids them, it shifted the robot's operating distance safely into the "<b>Public</b>" zone.</li>
+            </ul>
+            <div class="columns">
+              <div class="column is-third">
+                <div class="has-text-centered">
+                  <img src="static/images/exp-sim-successfailure.svg" alt="Causal Graph" style="max-width: 90%; height: auto;">          
+                  <b>Success-Failure Rate</b>
+                </div>
+              </div>
+              <div class="column is-third">
+                <div class="has-text-centered">
+                  <img src="static/images/exp-sim-completion-perc.svg" alt="Causal Graph" style="max-width: 100%; height: auto;">          
+                  <b>Completion Rate</b>
+                </div>
+              </div>
+              <div class="column is-third">
+                <div class="has-text-centered">
+                  <img src="static/images/exp-sim-proxemics.svg" alt="Causal Graph" style="max-width: 100%; height: auto;">          
+                  <b>Proxemics</b>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="title is-6">The Confounded Battery Problem</h3>
+          <div class="content">
+            <p>
+              A major advantage of causal reasoning is its ability to separate true cause-and-effect from spurious correlations. To prove this, we tested the robot's ability to predict its battery consumption.
+            </p>
+            <p>
+              Standard Bayesian methods often fail in the presence of <strong>unobserved confounders</strong>, such as unexpected obstacles (O)—like a dropped backpack—that 
+              force the robot to brake and accelerate, influencing both its speed (S) and its battery consumption (L).
+            </p>
+            <p>
+              While Bayesian inference introduces bias by conditioning on speed:
+              $$P(L_t \mid S_t) = \sum P(L_t \mid S_t,~O_t) P(O_t \mid S_t)$$
+              
+              Our causal engine uses the <strong>do-operator</strong> to simulate intervention, adjusting for the confounder:
+              $$P(L_t \mid do(S_t)) = \sum P(L_t \mid S_t,~O_t) P(O_t)$$
+            </p>
+            <p>
+              We compared both methods on a standard 60 m navigation task where the robot operates at a maximum speed of 0.5 m/s. 
+              We posed the specific query: <i>"What is the battery consumption if the robot travels at maximum speed?"</i> assuming a fixed prior probability of an unexpected obstacle obstructing the path. 
+              When generalising these tests across environments with varying obstacle probabilities (10% to 50%), the causal approach consistently outperformed the baseline, reducing the estimation error by a <strong>factor of three</strong> compared to the Bayesian network.
+            </p>
+            <div class="columns">
+              <div class="column is-one-third">
+                <div class="has-text-centered">
+                  <br>
+                  <img src="static/images/exp-sim-backpack.png" alt="Confounded Battery Problem" style="max-width: 91%; height: auto;">          
+                </div>
+              </div>
+              <div class="column is-two-thirds">
+                <div class="has-text-centered">
+                  <img src="static/images/exp-sim-battery.svg" alt="Confounded Battery Problem" style="max-width: 100%; height: auto;">          
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -393,37 +547,9 @@
         </div>
       </div>
     </div>
-      
   </section>
 
 
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3">Causal vs. Bayesian: The Confounded Battery Problem</h2>
-      <div class="content has-text-justified">
-        <p>
-          Standard Bayesian methods often fail in the presence of <strong>unobserved confounders</strong>, such as unexpected obstacles (O) 
-          that influence both robot velocity (V) and battery consumption (L) [cite: 283-285].
-        </p>
-        <p>
-          While Bayesian inference introduces bias by conditioning on velocity:
-          $$P(L_t | V_t) = \sum P(L_t | V_t, O_t) P(O_t | V_t) \text{ [cite: 294]}$$
-          
-          Our causal engine uses the <strong>do-operator</strong> to simulate intervention, adjusting for the confounder:
-          $$P(L_t | do(V_t)) = \sum P(L_t | V_t, O_t) P(O_t) \text{ [cite: 297]}$$
-        </p>
-        <p>
-          In simulated experiments, causal inference reduced estimation error by a <strong>factor of three</strong> over Bayesian networks[cite: 321].
-        </p>
-        <div class="has-text-centered">
-          <div style="border: 1px dashed #ccc; padding: 30px; margin: 20px 0;">
-            <strong>(Fig. 10: Comparison of Estimation Error)</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
