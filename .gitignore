@@ -375,3 +375,4 @@ pd/*
 HRISim_docker/src/
 utilities_ws/*
 media/*
+.DS_Store
