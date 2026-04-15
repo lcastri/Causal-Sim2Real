@@ -16,7 +16,7 @@ Twenty participants took part in the data collection for the learning pipeline o
 	Your browser does not support the video tag.
 </video>
 
-The data collected during the poster session was used to update the conditional probability distributions of the causal model (W → D ← S). The corridor waypoints used in the experiment had higher people density than other areas.
+The data collected during the poster session was used to update the conditional probability distributions of the causal model. The corridor waypoints used in the experiment had higher people density than other areas.
 
 ![S1 map](https://github.com/lcastri/causal-sim2real/blob/website/static/images/S1-map.png)
 
