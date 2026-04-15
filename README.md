@@ -1,7 +1,7 @@
 
 ## Real-World Experiments
 
-The framework was also evaluated in a real-world university setting. Two scenarios were staged to qualitatively test the effectiveness of our approach when deployed on a real TIAGo robot: a busy <strong>poster session in a corridor</strong> and a <strong>social event in a kitchen</strong>.
+The framework was also evaluated in a real-world university setting. Two scenarios were staged to test the effectiveness of our approach when deployed on a real TIAGo robot: a busy <strong>poster session in a corridor</strong> and a <strong>social event in a kitchen</strong>.
 
 Twenty participants took part in the data collection for the learning pipeline of our causal framework.
 
@@ -12,7 +12,7 @@ Twenty participants took part in the data collection for the learning pipeline o
 #### Learning
 
 <video controls width="640">
-	<source src="https://github.com/lcastri/causal-sim2real/blob/website/static/videos/S1-learning-screen.mp4" type="video/mp4">
+	<source src="https://raw.githubusercontent.com/lcastri/causal-sim2real/website/static/videos/S1-learning-screen.mp4" type="video/mp4">
 </video>
 
 The data collected during the poster session was used to update the conditional probability distributions of the causal model. The corridor waypoints used in the experiment had higher people density than other areas.
@@ -36,10 +36,14 @@ Robot Task: Navigate from the starting pink waypoint to the target green waypoin
 	</tr>
 	<tr>
         <td style="vertical-align: top; padding-right: 12px;">
-            <source src="https://github.com/lcastri/causal-sim2real/blob/website/static/videos_noaudio/S1-inference-noncausal-blurred" type="video/mp4">
+			<video controls width="640">
+            	<source src="https://raw.githubusercontent.com/lcastri/causal-sim2real/website/static/videos_noaudio/S1-inference-noncausal-blurred.mp4" type="video/mp4">
+			</video>
         </td>
         <td style="vertical-align: top; padding-left: 12px;">
-            <source src="https://github.com/lcastri/causal-sim2real/blob/website/static/videos_noaudio/S1-inference-causal-blurred" type="video/mp4">
+			<video controls width="640">
+            	<source src="https://raw.githubusercontent.com/lcastri/causal-sim2real/website/static/videos_noaudio/S1-inference-causal-blurred.mp4" type="video/mp4">
+			</video>
         </td>
     </tr>
 </table>
@@ -51,8 +55,7 @@ The causal approach correctly identified the corridor as congested and chose a l
 #### Learning
 
 <video controls width="640">
-	<source src="https://github.com/lcastri/causal-sim2real/blob/website/static/videos/S2-learning-screen.mp4" type="video/mp4">
-	Your browser does not support the video tag.
+	<source src="https://raw.githubusercontent.com/lcastri/causal-sim2real/website/static/videos/S2-learning-screen.mp4" type="video/mp4">
 </video>
 
 Data from the social event (kitchen) was used to further update the model. The kitchen waypoint showed a higher concentration of people.
@@ -76,10 +79,14 @@ Robot Task: Navigate from the starting pink waypoint to the target green waypoin
 	</tr>
 	<tr>
         <td style="vertical-align: top; padding-right: 12px;">
-            <source src="https://github.com/lcastri/causal-sim2real/blob/website/static/videos_noaudio/S2-inference-noncausal-blurred" type="video/mp4">
+			<video controls width="640">
+				<source src="https://raw.githubusercontent.com/lcastri/causal-sim2real/website/static/videos_noaudio/S2-inference-noncausal-blurred.mp4" type="video/mp4">
+			</video>
         </td>
         <td style="vertical-align: top; padding-left: 12px;">
-            <source src="https://github.com/lcastri/causal-sim2real/blob/website/static/videos_noaudio/S2-inference-causal-blurred" type="video/mp4">
+			<video controls width="640">
+            	<source src="https://raw.githubusercontent.com/lcastri/causal-sim2real/website/static/videos_noaudio/S2-inference-causal-blurred.mp4" type="video/mp4">
+			</video>
         </td>
     </tr>
 </table>
