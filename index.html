@@ -161,7 +161,8 @@
       <div class="content has-text-justified">
         <div class="content has-text-justified">
           <p> This end-to-end framework was adapted from the original 
-              <a href="https://lcastri.github.io/PeopleFlow/" target="_blank">Causality-based Decision-Making Framework</a>. 
+              Causality-based Decision-Making Framework.
+              <!-- <a href="https://lcastri.github.io/PeopleFlow/" target="_blank">Causality-based Decision-Making Framework</a>.  -->
               The core of the latter consists of three interconnected pipelines: data extraction, learning, and inference.
           </p> 
           <p>
@@ -174,9 +175,10 @@
           </p>
           <p>
             <b>Learning Pipeline:</b> The learning pipeline is responsible for discovering the underlying causal relationships from the processed data and then 
-            learning the parameters of the model. It uses a causal discovery method, such as J-PCMCI+
-            (from <img src="static/images/causalflow-icon-color.png" alt="CausalFlow icon" style="height: 23px; vertical-align: middle;"> 
-            <a href="https://github.com/lcastri/causalflow" target="_blank" class="mylink">CausalFlow</a>), 
+            learning the parameters of the model. It uses a causal discovery method, such as J-PCMCI+ 
+            (from CausalFlow),
+            <!-- (from <img src="static/images/causalflow-icon-color.png" alt="CausalFlow icon" style="height: 23px; vertical-align: middle;"> 
+            <a href="https://github.com/lcastri/causalflow" target="_blank" class="mylink">CausalFlow</a>),  -->
             to identify the causal structure from time-series data containing contextual variables and a 
             Maximum Likelihood Estimation (MLE) to estimate the Conditional Probability Distributions (CPDs) 
             for each node in the discovered causal graph.
@@ -194,7 +196,9 @@
             The core assumption is that high-level causal mechanisms learnt in simulation remain valid in the real world, even though specific internal parameters, 
             such as exact probabilities of congestion or battery discharge rates, are environment-dependent. 
             To learn this invariant structure safely and efficiently, we utilise the 
-            <a href="https://github.com/lcastri/PeopleFlow" target="_blank" class="mylink">PeopleFlow</a> simulator to model context-driven human-robot spatial interactions 
+            PeopleFlow
+            <!-- <a href="https://github.com/lcastri/PeopleFlow" target="_blank" class="mylink">PeopleFlow</a>  -->
+            simulator to model context-driven human-robot spatial interactions 
              alongside the robot's internal dynamics, such as battery consumption influenced by velocity and unexpected obstacles.
           </p>
           <h3 class="title is-6">Real-World Adaptation via Data-Efficient Update</h3>
@@ -272,8 +276,11 @@
             During this time, we continuously recorded its internal state (speed and battery) alongside contextual data (time, location, and obstacles). 
           </p>
           <p>
-            We then fed this time-series data into the J-PCMCI+ causal discovery algorithm via <img src="static/images/causalflow-icon-color.png" alt="CausalFlow icon" style="height: 23px; vertical-align: middle;"> 
-            <a href="https://github.com/lcastri/causalflow" target="_blank" class="mylink">CausalFlow</a>, which confirmed our hypothesised causal relationships.
+            We then fed this time-series data into the J-PCMCI+ causal discovery algorithm via 
+            <!-- <img src="static/images/causalflow-icon-color.png" alt="CausalFlow icon" style="height: 23px; vertical-align: middle;"> 
+            <a href="https://github.com/lcastri/causalflow" target="_blank" class="mylink">CausalFlow</a>,  -->
+            CausalFlow,
+            which confirmed our hypothesised causal relationships.
           </p>
         </div>
         <div class="column is-half">
@@ -357,7 +364,7 @@
               </div>
               <div class="column is-two-thirds">
                 <div class="has-text-centered">
-                  <img src="static/images/exp-sim-battery.svg" alt="Confounded Battery Problem" style="max-width: 100%; height: auto;">          
+                  <img src="static/images/exp-sim-battery.png" alt="Confounded Battery Problem" style="max-width: 100%; height: auto;">          
                 </div>
               </div>
             </div>
@@ -373,8 +380,8 @@
         <div class="column is-full">
           <h2 class="title is-4">Real-World Experiments</h2>
           <div class="content">
-            The framework was also evaluated in a real-world setting at the University of Lincoln (UK). 
-            Two scenarios were staged to qualitatively test the effectiveness of our approach when deployed
+            The framework was also evaluated in a real-world setting. 
+            Two scenarios were staged to evaluate our approach when deployed
             on a real <a href="https://pal-robotics.com/robot/tiago/" target="_blank" class="mylink">TIAGo robot</a>: 
             a busy <span style="color: #ec7a1b82; font-weight: bold;">poster session in a corridor</span> and a <span style="color: #ec1b8282; font-weight: bold;">social event in a kitchen</span>.
             <br><br><b>Twenty participants</b> took part in the data collection for the learning pipeline of our causal framework.<br><br>
@@ -392,11 +399,10 @@
               </div>  
             </div>
             <p>
-              By exploiting the causal model from the simulation experiments 
-              (specifically the W &longrightarrow; D &longleftarrow; S relationship), 
+              By exploiting the causal model from the simulation experiments, 
               data was collected from the 
               <span style="color: #ec7a1b82; font-weight: bold;">poster session scenario</span>. 
-              This was used to learn the new conditional probability distributions for each node in the causal graph.
+              This was used to update the conditional probability distributions for each node in the causal graph.
             </p>  
             <img src="static/images/S1-map.png" alt="S1-map" style="max-width: 100%; height: auto;">
             <p>
@@ -438,11 +444,11 @@
               </div>  
             </div>
             <p>
-              The non-causal approach uses an A* algorithm with a shortest-path heuristic. 
+              The non-causal approach uses an A<sup>*</sup> algorithm with a shortest-path heuristic. 
               This directs the robot straight into the crowded corridor where the poster session is taking place. 
               As a result, the robot cannot find enough space to navigate and ultimately fails the task.
               <br><br> 
-              In contrast, our causal approach leverages its knowledge of the relationship between the contextual factor <b>time of day (S) = "poster session"</b>
+              In contrast, our causal approach leverages its knowledge of the relationship between the contextual factor <b>time of day (T) = "poster session"</b>
               and the resulting <b>people density (D)</b>. It correctly identifies the corridor as a congested area and chooses a longer but clearer path. 
               This alternative route is ultimately <b>more efficient</b>, as the robot can complete its task, and <b>safer</b> for the people at the poster session.
             </p>
@@ -462,7 +468,7 @@
             </div>
             <p>
               Similarly, for the <span style="color: #ec1b8282; font-weight: bold;">social event scenario</span>, 
-              data was collected using the same causal model (the W &longrightarrow; D &longleftarrow; S relationship). 
+              data was collected using the same causal model. 
               The goal was to again update the model's parameters, this time with data from a different real-world interaction.
             </p>  
             <img src="static/images/S2-map.png" alt="S2-map" style="max-width: 100%; height: auto;">
@@ -514,44 +520,60 @@
           </div>
         </div>
       </div>
-      <h2 class="title is-5">Key Results</h2>
-      <table class="table is-fullwidth is-striped">
-        <thead>
-          <tr>
-            <th>Metric</th>
-            <th>Baseline (Non-Causal)</th>
-            <th>Our Causal Framework</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Task Success Rate</td>
-            <td>33% [cite: 241]</td>
-            <td><strong>100%</strong> [cite: 266]</td>
-          </tr>
-          <tr>
-            <td>Proxemic Safety</td>
-            <td>Invaded "Intimate" zones [cite: 270]</td>
-            <td>Maintained "Public" distance [cite: 271]</td>
-          </tr>
-          <tr>
-            <td>Inference Overhead</td>
-            <td>-</td>
-            <td>~0.12 s per query </td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="has-text-centered">
-        <div style="border: 1px dashed #ccc; padding: 40px; margin: 20px 0;">
-          <strong>(Fig. 7: Qualitative Comparison of Navigation Paths)</strong>
+      <h2 class="title is-5">Results and Discussions</h2>
+      <div class="content">
+        <p>
+          The real-world experiments on the physical TIAGo robot successfully validated our initial hypotheses, proving that the causal framework is effective, adaptable, and highly efficient.
+        </p>
+
+        <h3 class="title is-6">Rapid Sim-to-Real Adaptation</h3>
+        <p>
+          One of the biggest hurdles in robotics is bridging the sim-to-real gap safely. The standard pipeline requiring causal structure learning from scratch in the real world would have demanded roughly two hours of continuous data collection, plus 6 minutes of computation for the causal discovery. 
+        </p>
+        <p>
+          By transferring the invariant causal structure learned in simulation, we bypassed this bottleneck. We reduced the real-world adaptation to a lightweight parameter update requiring just <b>two minutes of observation</b> per scenario. In practice, this strategy reduced deployment time by <b>98.4%</b>.
+        </p>
+
+        <h3 class="title is-6">Navigation Performance</h3>
+        <p>
+          During live deployment, our causality-enhanced framework drastically outperformed the standard baseline planner:
+        </p>
+        <div class="columns">
+          <div class="column is-two-thirds">
+            <ul>
+              <li><b>Completion Rate:</b> Treating the planned paths as sequential subtasks, the baseline planner only managed a ~33% completion rate before getting stuck in the crowds. Our causal planner proactively generated detours, achieving a flawless <b>100% completion rate</b> in both the poster session and the social event.</li>
+              <li><b>Proxemic Compliance:</b> The baseline frequently intruded into the participants' "Social" space and occasionally breached "Intimate" distances. By reasoning about congestion causes, our robot consistently maintained a much safer, socially acceptable "<b>Public</b>" distance.</li>
+            </ul>
+          </div>
+          <div class="column is-one-third">
+            <br>
+            <img src="static/images/exp-real-proxemics.svg" alt="Real-World Proxemics" style="max-width: 100%; height: auto;">
+          </div>  
         </div>
+        
+        <h3 class="title is-6">Data and Computational Efficiency</h3>
+        <p>
+          Beyond just working well, the system is lightweight enough to run practically on standard robotic hardware.
+        </p>
+        <div class="columns">
+          <div class="column is-two-thirds">
+            <ul>
+              <li><b>Data-Efficient Adaptation:</b> To quantify the efficiency of the sim-to-real parameter update, a sensitivity analysis was performed on the robot's observational data. By subsampling the 3D LiDAR stream, results showed that adapting the model to real-world human dynamics doesn't require massive, high-frequency data. Because human crowd behavior changes relatively slowly, the accuracy of the parameter update stabilises rapidly, reaching satisfactory levels with just a few sensor readings per second.</li>          
+              <li><b>Onboard Speed:</b> Querying the causal engine on the physical robot took an average of just <b>~0.12 seconds</b> across a 29-node map. This introduces negligible computational overhead, confirming the framework is perfectly suited for real-time, onboard decision-making.</li>
+            </ul>
+          </div>
+          <div class="column is-one-third">
+            <br>
+            <img src="static/images/exp-real-sensitivity.svg" alt="Real-World Sensitivity" style="max-width: 100%; height: auto;">
+          </div> 
+        </div> 
       </div>
     </div>
   </section>
 
 
 
-  <section class="section" id="BibTeX">
+  <!-- <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <h2 class="title">BibTeX</h2>
       <pre><code>@article{castri2025causality,
@@ -561,7 +583,7 @@
   year={2025}
 }</code></pre>
     </div>
-</section>
+</section> -->
 
   <footer class="footer">
     <div class="container has-text-centered">
