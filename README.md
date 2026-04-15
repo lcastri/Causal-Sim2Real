@@ -36,14 +36,10 @@ Robot Task: Navigate from the starting pink waypoint to the target green waypoin
 	</tr>
 	<tr>
         <td style="vertical-align: top; padding-right: 12px;">
-			<video controls width="640">
-            	<source src="https://raw.githubusercontent.com/lcastri/causal-sim2real/website/static/videos_noaudio/S1-inference-noncausal-blurred.mp4" type="video/mp4">
-			</video>
+			<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S1-inference-noncausal-blurred.gif" alt="S1 non-causal" style="max-width:100%; height:auto;">
         </td>
         <td style="vertical-align: top; padding-left: 12px;">
-			<video controls width="640">
-            	<source src="https://raw.githubusercontent.com/lcastri/causal-sim2real/website/static/videos_noaudio/S1-inference-causal-blurred.mp4" type="video/mp4">
-			</video>
+			<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S1-inference-causal-blurred.gif" alt="S1 causal" style="max-width:100%; height:auto;">
         </td>
     </tr>
 </table>
@@ -79,14 +75,10 @@ Robot Task: Navigate from the starting pink waypoint to the target green waypoin
 	</tr>
 	<tr>
         <td style="vertical-align: top; padding-right: 12px;">
-			<video controls width="640">
-				<source src="https://raw.githubusercontent.com/lcastri/causal-sim2real/website/static/videos_noaudio/S2-inference-noncausal-blurred.mp4" type="video/mp4">
-			</video>
+			<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S2-inference-noncausal-blurred.gif" alt="S2 non-causal" style="max-width:100%; height:auto;">
         </td>
         <td style="vertical-align: top; padding-left: 12px;">
-			<video controls width="640">
-            	<source src="https://raw.githubusercontent.com/lcastri/causal-sim2real/website/static/videos_noaudio/S2-inference-causal-blurred.mp4" type="video/mp4">
-			</video>
+			<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S2-inference-causal-blurred.gif" alt="S2 causal" style="max-width:100%; height:auto;">
         </td>
     </tr>
 </table>
