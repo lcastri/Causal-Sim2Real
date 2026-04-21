@@ -11,15 +11,42 @@ def plot_boxplot_with_p_value(data, title, ylabel, categories, background = Fals
     plt.figure(figsize=(10, 6))
     ax = plt.gca()
 
-    plt.boxplot([data[bag][title] for bag in BAGNAMES], labels=[categories[bag] for bag in BAGNAMES])
-    # plt.xlim(left=0)
+    # Define colors for baseline (blue) and causal (orange)
+    box_colors = []
+    for bag in BAGNAMES:
+        if 'NONCAUSAL' in bag:
+            box_colors.append('tab:blue')
+        else:
+            box_colors.append('tab:orange')
+    
+    bp = plt.boxplot([data[bag][title] for bag in BAGNAMES], labels=[categories[bag] for bag in BAGNAMES],
+                      patch_artist=True, widths=0.6)
+    
+    # Color the boxes
+    for patch, color in zip(bp['boxes'], box_colors):
+        patch.set_facecolor(color)
+        patch.set_alpha(0.7)
+    
+    # Color the median lines in red (evident color)
+    for median in bp['medians']:
+        median.set_color('red')
+        median.set_linewidth(2.5)
+    
+    # Style whiskers and caps
+    for whisker in bp['whiskers']:
+        whisker.set_linewidth(1.5)
+    for cap in bp['caps']:
+        cap.set_linewidth(1.5)
+    
+    plt.xlim(left=-0.4)
     plt.title(f"{title}", fontdict={"fontsize": fontsize})
     plt.ylabel(ylabel, fontdict={"fontsize": fontsize})
     plt.grid(axis='y', linestyle='--', alpha=0.6)
     plt.xticks(fontsize=fontsize)
-    # plt.ylim(0, 7.6 * 1.05)
-    plt.ylim(0, 1.1)
-    plt.yticks([0, 0.25, 0.5, 0.75, 1], fontsize=fontsize)  # Adjust `num=6` as needed
+    plt.ylim(0, 7.6 * 1.05)
+    # plt.ylim(0, 1.1)
+    plt.yticks([0, 1, 2, 3, 4, 5, 6, 7, 8], fontsize=fontsize)  # Adjust `num=6` as needed
+    # plt.yticks([0, 0.25, 0.5, 0.75, 1], fontsize=fontsize)  # Adjust `num=6` as needed
 
     if background:
         # Define bands and labels
@@ -37,7 +64,7 @@ def plot_boxplot_with_p_value(data, title, ylabel, categories, background = Fals
                     va="center", ha="left", fontsize=fontsize-1, color="black")  # Left-aligned
         
     if outdir is not None:
-        plt.savefig(os.path.join(outdir, f'{title.lower().replace(" ", "_")}_boxplot.png'))
+        plt.savefig(os.path.join(outdir, f'{title.lower().replace(" ", "_")}_boxplot.pdf'))
     else:
         plt.show()
     plt.tight_layout()
@@ -70,12 +97,13 @@ for bagname in BAGNAMES:
 
 # Plot all metrics as boxplot with p-values
 metrics = {
-    # "proxemics_metrics": ["Human-Robot Proxemic Compliance"],
-    "completion_metrics": ["Completion Percentage"],
+    "proxemics_metrics": ["Human-Robot Proxemic Compliance"],
+    # "completion_metrics": ["Completion Percentage"],
 }
 
 for metric_type, metric_list in metrics.items():
     print(metric_type)
     for metric_name in metric_list:
         data = eval(metric_type)  # Get the data dictionary dynamically
-        plot_boxplot_with_p_value(data, metric_name, "Completion Ratio", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)
+        plot_boxplot_with_p_value(data, metric_name, "m", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)
+        # plot_boxplot_with_p_value(data, metric_name, "Completion Ratio", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)

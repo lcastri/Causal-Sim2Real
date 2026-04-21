@@ -1,6 +1,8 @@
 import math
 import os
 from matplotlib import pyplot as plt
+from matplotlib.patches import Patch
+from matplotlib.lines import Line2D
 import numpy as np
 import xml.etree.ElementTree as ET
 from scipy.stats import shapiro, mannwhitneyu, ttest_ind, normaltest
@@ -391,6 +393,120 @@ def plot_stacked_bar(metrics_dict, title, ylabel, xTickLabel, bar_width=0.1, off
     else:
         plt.show()
     plt.close()
+
+
+def plot_stacked_bar_hatched(metrics_dict, title, ylabel, xTickLabel, bar_width=0.1, offset=0.01, figsize=(10, 8), fontsize=25, showSubclass=False, step=10, tod=None, outdir=None, noPerc=False):
+    """
+    Plot stacked bars with hatch patterns for components and colors for categories.
+    - Components use hatch patterns: Success/Effective/Active/Planned = vertical lines (///)
+    - Categories use colors: Baseline = blue, Causal = orange
+    """
+    # Categories and components
+    categories = list(metrics_dict.keys())
+    components = list(metrics_dict[categories[0]].keys())
+
+    # Extracting values for stacked bars
+    values = {component: [metrics_dict[cat][component]["value"] for cat in categories] for component in components}
+    if not noPerc:
+        percs = {component: [metrics_dict[cat][component]["%"] for cat in categories] for component in components}
+    
+    # Define hatch patterns for components and colors for categories
+    component_hatches = {
+        # "Success": "|||",
+        "Failures": "///",
+    }
+    category_colors = {}
+    for cat in categories:
+        if 'baseline' in cat.lower() or 'noncausal' in cat.lower():
+            category_colors[cat] = 'tab:blue'
+        else:
+            category_colors[cat] = 'tab:orange'
+    
+    # Additional components
+    if showSubclass:
+        separated_values = {categories[i]: [values[component][i] for component in components] for i in range(len(categories))}
+
+    # Define the bar positions
+    x_ticks = []
+    x_stacked = []
+    if showSubclass:
+        for tick in range(len(categories)):
+            tmp_x_stacked = tick/2
+            x_stacked.append(tmp_x_stacked)
+            pbar = tmp_x_stacked
+            for sp in separated_values[categories[tick]]:
+                pbar = pbar + bar_width + offset
+            x_ticks.append(tmp_x_stacked + (pbar - tmp_x_stacked)/2)
+    else:
+        x_stacked = [i*(bar_width + offset) for i in range(len(categories))]
+        x_ticks = x_stacked
+    
+    fig, ax = plt.subplots(figsize=figsize)
+
+    # Plot the stacked bars
+    bottom = np.zeros(len(categories))
+    for component in components:
+        hatch = component_hatches.get(component, "")
+        
+        # Create bars with hatch pattern and category color
+        for i, cat in enumerate(categories):
+            bar = ax.bar(x_stacked[i], values[component][i], bar_width, 
+                        bottom=bottom[i], 
+                        label=f"${component}$" if i == 0 else "",
+                        hatch=hatch, 
+                        color=category_colors[cat],
+                        edgecolor='black',
+                        linewidth=1)
+        
+        bottom += np.array(values[component])
+        
+        # Add percentage annotation for stacksed bars
+        for i, cat in enumerate(categories):
+            height = values[component][i]
+            if height > 0:
+                if not noPerc:
+                    ax.text(x_stacked[i], bottom[i] - height / 2,
+                            f"{percs[component][i]:.1f}%", ha='center', va='center', fontsize=fontsize, fontweight='bold',
+                            bbox=dict(boxstyle='square,pad=0.01', facecolor='white', edgecolor='none', alpha=0.7))
+                else:
+                    ax.text(x_stacked[i], bottom[i] - height / 2,
+                            f"{values[component][i]:.2f}", ha='center', va='center', fontsize=fontsize, fontweight='bold',
+                            bbox=dict(boxstyle='square,pad=0.01', facecolor='white', edgecolor='none', alpha=0.7))
+
+    # Configure x-axis and labels
+    ax.set_xticks(x_ticks)
+    ax.set_xticklabels([xTickLabel[cat] for cat in categories], fontsize=24)
+    ax.tick_params(axis='y', labelsize=fontsize)
+
+    ax.set_ylabel(ylabel, fontsize=fontsize)
+    ax.set_ylim(0, max(bottom) * 1.1)
+    ax.set_yticks(np.arange(0, max(bottom) + step, step))
+    ax.set_title(f"{tod} -- {title}" if tod is not None else title, fontsize=fontsize)
+
+    # Create custom legend with both components and categories
+    legend_elements = []
+    for component in components:
+        hatch = component_hatches.get(component, "")
+        legend_elements.append(Patch(facecolor='gray', hatch=hatch, edgecolor='black', label=f"${component}$"))
+    
+    legend_elements.append(Line2D([0], [0], marker='s', color='w', markerfacecolor='tab:blue', markersize=15, label='Baseline'))
+    legend_elements.append(Line2D([0], [0], marker='s', color='w', markerfacecolor='tab:orange', markersize=15, label='Causal'))
+    
+    ax.legend(handles=legend_elements, loc='upper center', ncol=len(legend_elements), fontsize=20,
+        handletextpad=0.3,
+        borderaxespad=0.3,
+        columnspacing=0.5
+    )
+
+    ax.grid(axis='y', linestyle='--', alpha=0.6)
+
+    fig.tight_layout()
+    if outdir is not None:
+        plt.savefig(f"{outdir}/{f'{tod}-{title}' if tod is not None else f'{title}'}.pdf", dpi=300, bbox_inches="tight")
+    else:
+        plt.show()
+    plt.close()
+
           
         
 def plot_efficiency(metrics_list, titles, ylabel, xTickLabel, figsize=(20, 12), tod = None, outdir=None):
@@ -425,7 +541,7 @@ def plot_efficiency(metrics_list, titles, ylabel, xTickLabel, figsize=(20, 12), 
                 height = bar.get_height()
                 if height > 0:
                     ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() / 2 + bar.get_y(),
-                            f'{percs[component][bars.index(bar)]:.2f}%', ha='center', va='center', fontsize=fontsize, color='black')
+                            f'{percs[component][bars.index(bar)]:.2f}%', ha='center', va='center', fontsize=14, color='black')
 
         # Set x-axis labels
         ax.set_xticks(x)

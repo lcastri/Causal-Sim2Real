@@ -91,7 +91,7 @@ for bagname in BAGNAMES:
     wasted_battery = METRICS['overall_battery_consumption_wasted']/100
 
     # Compute absolute deviation (ignoring sign)
-    absolute_deviation = abs(METRICS['overall_battery_consumption_actual'] -  METRICS['overall_battery_consumption_planned_only_success'])
+    absolute_deviation = abs(METRICS['overall_battery_consumption_actual'] - METRICS['overall_battery_consumption_planned_only_success'])
 
     # Use max(planned, actual) as the reference to normalize percentages
     reference_total = (METRICS['overall_battery_consumption_actual'] + METRICS['overall_battery_consumption_wasted'])/100
@@ -115,7 +115,7 @@ for bagname in BAGNAMES:
     # SAFETY 
     collision_metrics[bagname] = METRICS['overall_human_collision']
 
-plot_stacked_bar(success_failure_metrics, "Success-Failure", "Count", CATEGORIES, outdir=OUTDIR, step=50)
+plot_stacked_bar_hatched(success_failure_metrics, "Success-Failure", "Count", CATEGORIES, outdir=OUTDIR, step=50)
 # plot_stacked_bar(working_time_metrics, "Task Time", "h", CATEGORIES, outdir=OUTDIR, step=1)
 # plot_stacked_bar(travelled_distance_metrics, "Travelled Distance", "km", CATEGORIES, outdir=OUTDIR, step=5)
 # plot_stacked_bar(battery_metrics, "Battery Usage", "Battery Cycles", CATEGORIES, outdir=OUTDIR, step=1)
