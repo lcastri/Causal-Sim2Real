@@ -15,9 +15,9 @@ def plot_boxplot_with_p_value(data, title, ylabel, categories, background = Fals
     box_colors = []
     for bag in BAGNAMES:
         if 'NONCAUSAL' in bag:
-            box_colors.append('tab:blue')
+            box_colors.append('#ADD8E6')
         else:
-            box_colors.append('tab:orange')
+            box_colors.append('#FFD9B3')
     
     bp = plt.boxplot([data[bag][title] for bag in BAGNAMES], labels=[categories[bag] for bag in BAGNAMES],
                       patch_artist=True, widths=0.6)
@@ -43,10 +43,10 @@ def plot_boxplot_with_p_value(data, title, ylabel, categories, background = Fals
     plt.ylabel(ylabel, fontdict={"fontsize": fontsize})
     plt.grid(axis='y', linestyle='--', alpha=0.6)
     plt.xticks(fontsize=fontsize)
-    plt.ylim(0, 7.6 * 1.05)
-    # plt.ylim(0, 1.1)
-    plt.yticks([0, 1, 2, 3, 4, 5, 6, 7, 8], fontsize=fontsize)  # Adjust `num=6` as needed
-    # plt.yticks([0, 0.25, 0.5, 0.75, 1], fontsize=fontsize)  # Adjust `num=6` as needed
+    # plt.ylim(0, 7.6 * 1.05)
+    plt.ylim(0, 1.1)
+    # plt.yticks([0, 1, 2, 3, 4, 5, 6, 7, 8], fontsize=fontsize)  # Adjust `num=6` as needed
+    plt.yticks([0, 0.25, 0.5, 0.75, 1], fontsize=fontsize)  # Adjust `num=6` as needed
 
     if background:
         # Define bands and labels
@@ -97,13 +97,13 @@ for bagname in BAGNAMES:
 
 # Plot all metrics as boxplot with p-values
 metrics = {
-    "proxemics_metrics": ["Human-Robot Proxemic Compliance"],
-    # "completion_metrics": ["Completion Percentage"],
+    # "proxemics_metrics": ["Human-Robot Proxemic Compliance"],
+    "completion_metrics": ["Completion Percentage"],
 }
 
 for metric_type, metric_list in metrics.items():
     print(metric_type)
     for metric_name in metric_list:
         data = eval(metric_type)  # Get the data dictionary dynamically
-        plot_boxplot_with_p_value(data, metric_name, "m", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)
-        # plot_boxplot_with_p_value(data, metric_name, "Completion Ratio", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)
+        # plot_boxplot_with_p_value(data, metric_name, "m", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)
+        plot_boxplot_with_p_value(data, metric_name, "Completion Ratio", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)
