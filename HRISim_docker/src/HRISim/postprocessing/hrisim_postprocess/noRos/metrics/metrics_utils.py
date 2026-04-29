@@ -418,9 +418,9 @@ def plot_stacked_bar_hatched(metrics_dict, title, ylabel, xTickLabel, bar_width=
     category_colors = {}
     for cat in categories:
         if 'baseline' in cat.lower() or 'noncausal' in cat.lower():
-            category_colors[cat] = 'tab:blue'
+            category_colors[cat] = '#ADD8E6'  # Light blue (softer, more print-friendly)
         else:
-            category_colors[cat] = 'tab:orange'
+            category_colors[cat] = '#FFD9B3'  # Light peach/orange (softer, more print-friendly)
     
     # Additional components
     if showSubclass:
@@ -489,8 +489,8 @@ def plot_stacked_bar_hatched(metrics_dict, title, ylabel, xTickLabel, bar_width=
         hatch = component_hatches.get(component, "")
         legend_elements.append(Patch(facecolor='gray', hatch=hatch, edgecolor='black', label=f"${component}$"))
     
-    legend_elements.append(Line2D([0], [0], marker='s', color='w', markerfacecolor='tab:blue', markersize=15, label='Baseline'))
-    legend_elements.append(Line2D([0], [0], marker='s', color='w', markerfacecolor='tab:orange', markersize=15, label='Causal'))
+    legend_elements.append(Line2D([0], [0], marker='s', color='w', markerfacecolor='#ADD8E6', markersize=15, label='Baseline'))
+    legend_elements.append(Line2D([0], [0], marker='s', color='w', markerfacecolor='#FFD9B3', markersize=15, label='Causal'))
     
     ax.legend(handles=legend_elements, loc='upper center', ncol=len(legend_elements), fontsize=20,
         handletextpad=0.3,
@@ -502,7 +502,7 @@ def plot_stacked_bar_hatched(metrics_dict, title, ylabel, xTickLabel, bar_width=
 
     fig.tight_layout()
     if outdir is not None:
-        plt.savefig(f"{outdir}/{f'{tod}-{title}' if tod is not None else f'{title}'}.pdf", dpi=300, bbox_inches="tight")
+        plt.savefig(f"{outdir}/{f'{tod}-{title}' if tod is not None else f'{title}'}.svg", dpi=300, bbox_inches="tight")
     else:
         plt.show()
     plt.close()
