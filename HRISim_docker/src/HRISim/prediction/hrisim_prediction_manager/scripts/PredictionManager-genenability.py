@@ -74,8 +74,6 @@ class PredictionManager:
         self.robot = Robot()
 
         self.WPs = {}
-        self.ELTs = {}
-        self.PDs = {}
 
         self.TOD = ''        
         self.hhmmss = ''
@@ -89,17 +87,18 @@ class PredictionManager:
         rospy.Subscriber("/hrisim/robot_battery", BatteryStatus, self.cb_robot_battery)
         rospy.Subscriber("/hrisim/robot_closest_wp", String, self.cb_robot_closest_wp)
         
-        AUDITs = pickle.load(open(f"{CIEDIR}/AUDITs.pkl", "rb"))
-        Ds = pickle.load(open(f"{CIEDIR}/Ds.pkl", "rb"))
-        self.CIE = {}
-        for wp in WPS_COORD.keys():
-            if wp in ['parking', 'charging-station']: continue
-            bn = pyAgrum.loadBN(f"{CIEDIR}/CIE_{wp}.bifxml")
-            cm = pyc.CausalModel(bn)
-            self.CIE[wp] = {'audit': AUDITs[wp], 'd': Ds[wp], 'bn': bn, 'cm': cm}
+        rospy.logwarn("Waiting for robot closest waypoint...")
+        while self.robot.closest_wp == '' and not rospy.is_shutdown():
+            rospy.sleep(0.1)
+        
+        audit = pickle.load(open(f"{CIEDIR}/AUDITs.pkl", "rb"))
+        d = pickle.load(open(f"{CIEDIR}/Ds.pkl", "rb"))
+        bn = pyAgrum.loadBN(f"{CIEDIR}/CIE.bifxml")
+        cm = pyc.CausalModel(bn)
+        self.CIE = {'audit': audit, 'd': d, 'bn': bn, 'cm': cm}
             
-        quantiles_RV, edges_RV, midpoints_RV = get_info(Ds['target-3'], AUDITs['target-3'], "RVt") # target-3 has been chosen as random wp
-        quantiles_EC, edges_EC, midpoints_EC = get_info(Ds['target-3'], AUDITs['target-3'], "ECt") # target-3 has been chosen as random wp
+        quantiles_RV, edges_RV, midpoints_RV = get_info(d, audit, "Vt")
+        quantiles_EC, edges_EC, midpoints_EC = get_info(d, audit, "Lt")
         self.RV_info = {'quantiles': quantiles_RV, 'edges': edges_RV, 'midpoints': midpoints_RV}
         self.EC_info = {'quantiles': quantiles_EC, 'edges': edges_EC, 'midpoints': midpoints_EC}
                
@@ -137,7 +136,6 @@ class PredictionManager:
         self.peopleAtWork = wps.numberOfWorkingPeople
         for wp in wps.counters:
             self.WPs[wp.WP_id.data] = wp.numberOfPeople
-            self.PDs[wp.WP_id.data] = wp.numberOfPeople/WPS_COORD[wp.WP_id.data]['A']
             
             
     def cb_time(self, t: pT):
@@ -181,7 +179,7 @@ class PredictionManager:
                 return constants.TODS[SCHEDULE[time]['name']]
             
             
-    def predict_BC(self, rv, cs):
+    def predict_BC(self, rv):
         
         def find_bin(value, edges):
             """
@@ -192,62 +190,38 @@ class PredictionManager:
             return int(max(0, min(idx, len(edges) - 2)))
     
         RV_bin_idx = find_bin(rv, self.RV_info['edges'])
+
                 
-        # # --- BN prediction ---
-        cm = self.CIE['target-3']['cm']
+        # --- BN prediction ---
+        bn = self.CIE['bn']
+        cm = self.CIE['cm']
+        ie = pyAgrum.VariableElimination(bn)
+        evidence = {"Vt": RV_bin_idx}
+        ie.setEvidence(evidence)
+        ie.makeInference()
+        bn_posterior = ie.posterior("Lt")
+        bn_posterior_values = bn_posterior.toarray()
+        pred_bn = sum(bn_posterior_values[j] * self.EC_info['midpoints'][j] for j in range(len(bn_posterior_values)))
+
                         
         # --- CausalModel prediction ---
-        evidence = {"RVt": RV_bin_idx, "CSt": cs}
-        _, adj, _ = pyc.causalImpact(cm, on="ECt", doing="RVt", knowing={"CSt"}, values=evidence)
+        cm = self.CIE['cm']
+        evidence = {"Vt": RV_bin_idx}
+        _, adj, _ = pyc.causalImpact(cm, on="Lt", doing="Vt", values=evidence)
         posterior_causal = adj.toarray()
         pred_causal = sum(posterior_causal[j] * self.EC_info['midpoints'][j] for j in range(len(posterior_causal)))
                         
-        return pred_causal
-    
-    
-    def predict_PD(self, tod, wp):
-
-        wp_bin = 0
-        tod_bin = tod
-              
-        bn = self.CIE[wp]['bn']
-        cm = self.CIE[wp]['cm']
-        dwp = self.CIE[wp]['d']
-               
-        _, _, midpoints_PD = get_info(dwp, self.CIE[wp]['audit'], 'PD0')
-      
-        # --- CausalModel prediction ---
-        evidence = {"TOD0": tod_bin, "WP0": wp_bin}
-        _, adj, _ = pyc.causalImpact(cm, on="PD0", doing="TOD0", knowing={"WP0"}, values=evidence)
-        posterior_causal = adj.toarray()
-        pred_causal = sum(posterior_causal[j] * midpoints_PD[j] for j in range(len(posterior_causal)))
-
-        return pred_causal
+        return pred_bn, pred_causal
     
 
     def handle_get_risk_map(self, req):
         start_time = time.perf_counter()
         rospy.logwarn("Prediction requested!")
-        
-        # Convert the observations deque to a pandas DataFrame
-        TTWP_relative = self.get_ttwp(relative=True)
-               
+                       
         # Init output
-        PD_wps = {}
-        PD_infs = {}
-        PDs = []
-        BCs = []
-        PD_inf_time = []
+        BCs_bn = []
+        BCs_cm = []
         BC_inf_time = []
-        
-        for wp in WPS_COORD.keys():
-            if wp in ['parking', 'charging-station']: continue
-            traversal_step = TTWP_relative[wp]
-            tod = self.elapsed2TOD(self.elapsed + traversal_step * PREDICTION_STEP)
-            PD_start_time = time.perf_counter()
-            PD_wps[wp] = self.predict_PD(tod, wp)
-            PD_end_time = time.perf_counter()
-            PD_infs[wp] = PD_end_time - PD_start_time
             
         for arc in self.ARCs:
             wp_i, wp_j = arc.split('__')
@@ -256,16 +230,16 @@ class PredictionManager:
             traversal_step = self.TTWP[(wp_i, wp_j)]
                         
             BC_start_time = time.perf_counter()
-            BCs.append(self.predict_BC(rv=ROBOT_MAX_VEL, cs=0)*traversal_step)
+            bn_pred, cm_pred = self.predict_BC(rv=ROBOT_MAX_VEL)
+            BCs_bn.append(bn_pred * traversal_step)
+            BCs_cm.append(cm_pred * traversal_step)
             BC_end_time = time.perf_counter()
             BC_inf_time.append(BC_end_time - BC_start_time)
-            PDs.append((PD_wps[wp_i] + PD_wps[wp_j])/2)
-            PD_inf_time.append(PD_infs[wp_i] + PD_infs[wp_j])
             
         end_time = time.perf_counter()
         tot_inf_time = end_time - start_time
             
-        return GetRiskMapResponse(self.ARCs, PDs, BCs, tot_inf_time, PD_inf_time, BC_inf_time)
+        return GetRiskMapResponse(self.ARCs, BCs_bn, BCs_cm, tot_inf_time, BC_inf_time)
         
 
 if __name__ == "__main__":

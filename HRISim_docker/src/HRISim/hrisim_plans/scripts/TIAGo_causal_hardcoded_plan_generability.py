@@ -26,11 +26,12 @@ from robot_srvs.srv import NewTask, FinishTask, SetBattery, VisualisePath
 import functools
 from std_srvs.srv import Empty  # Import the Empty service
 import argparse
+import heapq
 from gazebo_msgs.srv import SetModelState
 from gazebo_msgs.msg import ModelState
 from geometry_msgs.msg import PoseWithCovarianceStamped
 from nav_msgs.msg import Odometry
-import time 
+import time
 
 BATTERY_CRITICAL_LEVEL = 20
 
@@ -68,9 +69,9 @@ def send_goal(p, next_dest, nextnext_dest=None, time_threshold=-1, first=False):
     if nextnext_dest is not None:
         x2, y2 = pos[nextnext_dest]
         angle = math.atan2(y2-y, x2-x)
-        inputs = [x, y, angle, time_threshold, 1 if not first and not rospy.get_param('/hrisim/robot_obs', False) else 0]
+        inputs = [x, y, angle, time_threshold, 0 if first or rospy.get_param('/hrisim/robot_obs', False) else 1, P_OBS]
     else:
-        inputs = [x, y, 0, time_threshold, 0]
+        inputs = [x, y, 0, time_threshold, 0, P_OBS]
     p.exec_action('gotoobs', "_".join([str(_input) for _input in inputs]))
     
     
@@ -80,20 +81,22 @@ def get_prediction(p):
     risk_map_data = rospy.get_param('/hrisim/risk_map')
     tmp_ARCs = risk_map_data['arcs']
     ARCs = [(arc.split("__")[0], arc.split("__")[1]) for arc in tmp_ARCs]
-    PDs = risk_map_data['PDs']
-    BCs = risk_map_data['BCs']
+    BCs_bn = risk_map_data['BCs_bn']
+    BCs_cm = risk_map_data['BCs_cm']
     tot_inf_time = risk_map_data['tot_inf_time']
-    PD_inf_time = risk_map_data['PD_inf_time']
     BC_inf_time = risk_map_data['BC_inf_time']
-    mean_inf_time = (sum(PD_inf_time)/len(PD_inf_time) + sum(BC_inf_time)/len(BC_inf_time))
     
-    risk_map = {}
+    risk_map_bn = {}
     for i, arc in enumerate(ARCs):
-        risk_map[arc] = {
-            'PD': PDs[i],
-            'BC': BCs[i]
+        risk_map_bn[arc] = {
+            'BC': BCs_bn[i]
         }
-    return risk_map, tot_inf_time, mean_inf_time
+    risk_map_cm = {}
+    for i, arc in enumerate(ARCs):
+        risk_map_cm[arc] = {
+            'BC': BCs_cm[i]
+        }
+    return risk_map_bn, risk_map_cm, tot_inf_time
 
 
 def shortest_heuristic(a, b):
@@ -103,13 +106,13 @@ def shortest_heuristic(a, b):
     return ((x1 - x2)**2 + (y1 - y2)**2)**0.5
 
 
-def causal_heuristic(a, b, max_d_cost, max_pd_cost, max_bc_cost):
+def causal_heuristic(a, b, risk_map, max_d_cost, max_pd_cost, max_bc_cost):
     
     def _extract_info(a, b, variable):
-        if (a, b) in RISK_MAP:
-            cost = RISK_MAP[(a, b)][variable]
-        elif (b, a) in RISK_MAP:
-            cost = RISK_MAP[(b, a)][variable]
+        if (a, b) in risk_map:
+            cost = risk_map[(a, b)][variable]
+        elif (b, a) in risk_map:
+            cost = risk_map[(b, a)][variable]
         else:
             cost = 0
         return cost
@@ -158,22 +161,20 @@ def compute_max_values(G, risk_map):
 
 
     max_d_cost = max(travel_distances) if travel_distances else 1
-    max_pd_cost = max([risk_map[arc]['PD'] for arc in risk_map.keys()])
     max_bc_cost = max([risk_map[arc]['BC'] for arc in risk_map.keys()])
     rospy.logwarn(f"max_d_cost: {max_d_cost}")
-    rospy.logwarn(f"max_pd_cost: {max_pd_cost}") 
     rospy.logwarn(f"max_bc_cost: {max_bc_cost}") 
 
-    return max_d_cost, max_pd_cost, max_bc_cost
+    return max_d_cost, max_bc_cost
 
 
-def update_G_weights(g, max_d_cost, max_pd_cost, max_bc_cost):
+def update_G_weights(g, risk_map, max_d_cost, max_bc_cost):
     
     def _extract_info(a, b, variable):
-        if (a, b) in RISK_MAP:
-            cost = RISK_MAP[(a, b)][variable]
-        elif (b, a) in RISK_MAP:
-            cost = RISK_MAP[(b, a)][variable]
+        if (a, b) in risk_map:
+            cost = risk_map[(a, b)][variable]
+        elif (b, a) in risk_map:
+            cost = risk_map[(b, a)][variable]
         else:
             cost = 0
         return cost  
@@ -192,11 +193,11 @@ def update_G_weights(g, max_d_cost, max_pd_cost, max_bc_cost):
         d_cost = ((x1 - x2)**2 + (y1 - y2)**2)**0.5
         d_costs.append(d_cost)
 
-        if u != constants.WP.CHARGING_STATION.value and v != constants.WP.CHARGING_STATION.value and ((u, v) in RISK_MAP or (v, u) in RISK_MAP):
+        if u != constants.WP.CHARGING_STATION.value and v != constants.WP.CHARGING_STATION.value and ((u, v) in risk_map or (v, u) in risk_map):
             PD_cost = _extract_info(u, v, 'PD')
             BC_cost = _extract_info(u, v, 'BC')
         else:
-            PD_cost = max_pd_cost
+            PD_cost = 0
             BC_cost = max_bc_cost
         
         pd_costs.append(PD_cost)
@@ -364,45 +365,46 @@ def Plan(p):
             if NEXT_GOAL is None: continue
             if isinstance(NEXT_GOAL, constants.WP): NEXT_GOAL = NEXT_GOAL.value
             rospy.logerr(f"New goal defined: {NEXT_GOAL}")
-            
-            if not no_prediction:
-                RISK_MAP, tot_inf_time, mean_inf_time = get_prediction(p)
-            else:
-                tot_inf_time = 0.0
-                mean_inf_time = 0.0
-            if rospy.get_param('/peopleflow/timeday') == constants.TOD.OFF.value and not no_prediction:
-                no_prediction = True
-            
-            # Update weights
-            max_d_cost, max_pd_cost, max_bc_cost = compute_max_values(G, RISK_MAP)
-            G = update_G_weights(G, max_d_cost, max_pd_cost, max_bc_cost)
-            ros_utils.load_graph_to_rosparam(G, "/peopleflow/G")
-            graph_weight_update()
-            
-            # Wrap the heuristic function to pre-fill parameters
-            causal_heuristic_predefined = functools.partial(
-                causal_heuristic, 
-                max_d_cost=max_d_cost, 
-                max_pd_cost=max_pd_cost, 
-                max_bc_cost=max_bc_cost, 
-            )
-            
-            heuristic_wrapper = HeuristicCounter(causal_heuristic_predefined)
+            heuristic_wrapper = HeuristicCounter(shortest_heuristic)
             heuristic_wrapper.reset()
             evaluations = 0
-            # Step 1: Run A* to find the best path based on distance, people density, and battery cost
-            try:
-                start_time = time.perf_counter()
-                QUEUE = nx.astar_path(G, ROBOT_CLOSEST_WP, NEXT_GOAL, heuristic=heuristic_wrapper, weight='weight')
-                end_time = time.perf_counter()
-                planning_time = end_time - start_time
-                evaluations = heuristic_wrapper.get_count()
-            except nx.NetworkXNoPath:
-                raise ValueError("No valid path found by A*!")
+            start_time = time.perf_counter()
+            QUEUE = nx.astar_path(G, ROBOT_CLOSEST_WP, NEXT_GOAL, heuristic=heuristic_wrapper, weight='weight')
+            end_time = time.perf_counter()
+            planning_time = end_time - start_time
+            evaluations = heuristic_wrapper.get_count()
+            rospy.logwarn(f"{QUEUE}")
+            
+            # Check the battery consumption of the chosen path
+            if not no_prediction:
+                RISK_MAP_BN, RISK_MAP_CM, tot_inf_time = get_prediction(p)
+            else:
+                tot_inf_time = 0.0
+            if rospy.get_param('/peopleflow/timeday') == constants.TOD.OFF.value and not no_prediction:
+                no_prediction = True  
                 
+            # Step 2: Check the battery consumption of the chosen path
+            if QUEUE:
+                total_battery_cost_bn = sum(RISK_MAP_BN.get((a, b), {}).get('BC', 0) for a, b in zip(QUEUE, QUEUE[1:]))
+                total_battery_cost_cm = sum(RISK_MAP_CM.get((a, b), {}).get('BC', 0) for a, b in zip(QUEUE, QUEUE[1:]))
+                
+                rospy.logwarn(f"Total battery cost (BN) for the path: {total_battery_cost_bn}")
+                rospy.logwarn(f"Total battery cost (CM) for the path: {total_battery_cost_cm}")
+
+                # Step 3: Enforce the battery constraint AFTER path selection
+                if BATTERY_LEVEL - total_battery_cost_cm < BATTERY_CRITICAL_LEVEL:
+                    rospy.logwarn("Path violates battery safety constraint! Going to charger")
+                    QUEUE = []
+                    GO_TO_CHARGER = True
+                    continue
+                else:
+                    rospy.logwarn(f"Path found: {QUEUE}")
+            
             graph_path_show(','.join(QUEUE))
             TASK_LIST[rospy.get_param('/peopleflow/timeday')].pop(0)
-            task_id = new_task_service(NEXT_GOAL, QUEUE, tot_inf_time, mean_inf_time, planning_time, evaluations).task_id
+            task_id = new_task_service(NEXT_GOAL, QUEUE, 
+                                       tot_inf_time, 0, planning_time, evaluations, 
+                                       total_battery_cost_bn, total_battery_cost_cm).task_id
             TASK_ON = True
             firstgoal = QUEUE[0]
         
@@ -492,11 +494,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Initialize robot parameters.')
     parser.add_argument('--init_time', type=str, required=True, help='Initial time to start the plan.')
     parser.add_argument('--init_battery', type=float, required=True, help='Initial battery level.')
+    parser.add_argument('--p_obs', type=float, required=True, help='Probability of obstacles.')
 
     args = parser.parse_args()
     INIT_TIME = args.init_time
     INIT_BATTERY = args.init_battery
-    
+    P_OBS = args.p_obs
+
     p.begin()
 
     Plan(p)

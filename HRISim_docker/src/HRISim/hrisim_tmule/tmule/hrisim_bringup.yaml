@@ -42,8 +42,8 @@ init_cmd: |
   export_default K_D "1"
   export_default K_BC "5"
   export_default K_PD "10"
-  export_default BAGNAME "$INIT_TIME"
-  # export_default BAGNAME "${INIT_TIME}_KD${K_D}_KPD${K_PD}_KBC${K_BC}"
+  export_default P_OBS "0.5"
+  export_default BAGNAME "EXP_INFERENCE_BATTERY_05"
 
   # world arguments
   # choose a map between: maze, maze_corridor, maze_corridor_withTurn, maze_corridor_withDoors
@@ -83,7 +83,7 @@ init_cmd: |
   export_default FORCE_OBSTACLE "5.0"
   export_default SIGMA_OBSTACLE "0.25"
   export_default FORCE_SOCIAL "10.0"
-  export_default INIT_TIME "H6"
+  export_default INIT_TIME "H1"
 
   # Gazebo arguments
   export_default GUI "false"
@@ -91,14 +91,14 @@ init_cmd: |
   export_default REAL_TIME_UPDATE_RATE "0"
 
   # CausalFlow arguments
-  export_default CIE "CIE3.8"
+  export_default CIE "CIE_battery_50"
   export_default PRED_STEP "5"
 
 windows:
   - name: env
     tags: ['core']
     panes:
-      - rosmaster --core
+      - roscore
   - name: visual
     tags: ['core']
     panes:
@@ -109,10 +109,10 @@ windows:
         ./physics_params.sh $MAX_STEP_SIZE $REAL_TIME_UPDATE_RATE && \
         rosrun hrisim_rviz overlay_visualiser.py
       - 'rosrun robot_path_visualisation AstarVisualisation.py'
-  - name: monitoring
-    tags: ['core']
-    panes:
-      - 'rosrun rqt_peopleflow agents_info.py'
+  # - name: monitoring
+  #   tags: ['core']
+  #   panes:
+  #     - 'rosrun rqt_peopleflow agents_info.py'
   - name: robot-nav
     tags: ['robot']
     panes:
@@ -132,7 +132,9 @@ windows:
         rosparam set /hrisim/weights/k_d $K_D && \
         rosparam set /hrisim/weights/k_pd $K_PD && \
         rosparam set /hrisim/weights/k_bc $K_BC && \
-        roscd hrisim_plans/scripts && python versionA.py --init_time=$INIT_TIME --init_battery=$INIT_BATTERY
+        roscd hrisim_plans/scripts && python TIAGo_causal_hardcoded_plan_generability.py --init_time=$INIT_TIME --init_battery=$INIT_BATTERY --p_obs=$P_OBS
+        # roscd hrisim_plans/scripts && python TIAGo_causal_hardcoded_plan.py --init_time=$INIT_TIME --init_battery=$INIT_BATTERY --p_obs=$P_OBS
+        # roscd hrisim_plans/scripts && python versionA.py --init_time=$INIT_TIME --init_battery=$INIT_BATTERY
         # roscd hrisim_plans/scripts && python versionB.py --init_time=$INIT_TIME --init_battery=$INIT_BATTERY
         # roscd hrisim_plans/scripts && python versionC_sensitivity.py --init_time=$INIT_TIME --init_battery=$INIT_BATTERY
       # - 'roscd hrisim_plans/scripts && python weight_tuner_gui.py'

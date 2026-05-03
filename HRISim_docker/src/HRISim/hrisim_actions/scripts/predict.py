@@ -30,10 +30,11 @@ class predict(AbstractAction):
             # Save the risk map as a ROS parameter
             rospy.set_param('/hrisim/risk_map', {
                 'arcs': response.arcs,
-                'PDs': response.PDs,
-                'BCs': response.BCs,
+                # 'PDs': response.PDs,
+                'BCs_bn': response.BCs_bn,
+                'BCs_cm': response.BCs_cm,
                 'tot_inf_time': response.tot_inf_time,
-                'PD_inf_time': response.PD_inf_time,
+                # 'PD_inf_time': response.PD_inf_time,
                 'BC_inf_time': response.BC_inf_time
             })
             self.params.append("done")
