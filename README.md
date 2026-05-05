@@ -5,17 +5,17 @@ The framework was also evaluated in a real-world university setting. Two scenari
 
 Twenty participants took part in the data collection for the learning pipeline of our causal framework.
 
-![INB map](https://github.com/lcastri/causal-sim2real/blob/website/static/images/INB-3floor-map-coloured.png)
+![INB map](static/images/INB-3floor-map-coloured.png)
 
 ### Scenario 1: Poster Session
 
 #### Learning
 
-<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S1-learning-screen.gif" alt="S1 learning" style="max-width:100%; height:auto;">
+<img src="static/gifs/S1-learning-screen.gif" alt="S1 learning" style="max-width:100%; height:auto;">
 
 The data collected during the poster session was used to update the conditional probability distributions of the causal model. The corridor waypoints used in the experiment had higher people density than other areas.
 
-![S1 map](https://github.com/lcastri/causal-sim2real/blob/website/static/images/S1-map.png)
+![S1 map](static/images/S1-map.png)
 
 #### Inference
 
@@ -25,19 +25,19 @@ Robot Task: Navigate from the starting pink waypoint to the target green waypoin
 	<tr>
 		<td style="vertical-align: top; padding-right: 12px;">
 			<p><strong>Non-causal approach (baseline)</strong></p>
-			<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S1-inference-noncausal-screen.gif" alt="S1 non-causal" style="max-width:100%; height:auto;">
+			<img src="static/gifs/S1-inference-noncausal-screen.gif" alt="S1 non-causal" style="max-width:100%; height:auto;">
 		</td>
 		<td style="vertical-align: top; padding-left: 12px;">
 			<p><strong>Causal approach (Our)</strong></p>
-			<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S1-inference-causal-screen.gif" alt="S1 causal" style="max-width:100%; height:auto;">
+			<img src="static/gifs/S1-inference-causal-screen.gif" alt="S1 causal" style="max-width:100%; height:auto;">
 		</td>
 	</tr>
 	<tr>
         <td style="vertical-align: top; padding-right: 12px;">
-			<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S1-inference-noncausal-blurred.gif" alt="S1 non-causal" style="max-width:100%; height:auto;">
+			<img src="static/gifs/S1-inference-noncausal-blurred.gif" alt="S1 non-causal" style="max-width:100%; height:auto;">
         </td>
         <td style="vertical-align: top; padding-left: 12px;">
-			<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S1-inference-causal-blurred.gif" alt="S1 causal" style="max-width:100%; height:auto;">
+			<img src="static/gifs/S1-inference-causal-blurred.gif" alt="S1 causal" style="max-width:100%; height:auto;">
         </td>
     </tr>
 </table>
@@ -48,7 +48,7 @@ The causal approach correctly identified the corridor as congested and chose a l
 
 #### Learning
 
-<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S2-learning-screen.gif" alt="S2 learning" style="max-width:100%; height:auto;">
+<img src="static/gifs/S2-learning-screen.gif" alt="S2 learning" style="max-width:100%; height:auto;">
 
 Data from the social event (kitchen) was used to further update the model. The kitchen waypoint showed a higher concentration of people.
 
@@ -62,19 +62,19 @@ Robot Task: Navigate from the starting pink waypoint to the target green waypoin
 	<tr>
 		<td style="vertical-align: top; padding-right: 12px;">
 			<p><strong>Non-causal approach (baseline)</strong></p>
-			<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S2-inference-noncausal-screen.gif" alt="S2 non-causal" style="max-width:100%; height:auto;">
+			<img src="static/gifs/S2-inference-noncausal-screen.gif" alt="S2 non-causal" style="max-width:100%; height:auto;">
 		</td>
 		<td style="vertical-align: top; padding-left: 12px;">
 			<p><strong>Causal approach (Our)</strong></p>
-			<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S2-inference-causal-screen.gif" alt="S2 causal" style="max-width:100%; height:auto;">
+			<img src="static/gifs/S2-inference-causal-screen.gif" alt="S2 causal" style="max-width:100%; height:auto;">
 		</td>
 	</tr>
 	<tr>
         <td style="vertical-align: top; padding-right: 12px;">
-			<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S2-inference-noncausal-blurred.gif" alt="S2 non-causal" style="max-width:100%; height:auto;">
+			<img src="static/gifs/S2-inference-noncausal-blurred.gif" alt="S2 non-causal" style="max-width:100%; height:auto;">
         </td>
         <td style="vertical-align: top; padding-left: 12px;">
-			<img src="https://github.com/lcastri/causal-sim2real/blob/website/static/gifs/S2-inference-causal-blurred.gif" alt="S2 causal" style="max-width:100%; height:auto;">
+			<img src="static/gifs/S2-inference-causal-blurred.gif" alt="S2 causal" style="max-width:100%; height:auto;">
         </td>
     </tr>
 </table>
