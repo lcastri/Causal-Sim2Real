@@ -1,3 +1,4 @@
+import argparse
 import math
 import os
 import pickle
@@ -29,9 +30,9 @@ def send_goal(p, next_dest, nextnext_dest=None, time_threshold=-1, first=False):
     if nextnext_dest is not None:
         x2, y2 = pos[nextnext_dest]
         angle = math.atan2(y2-y, x2-x)
-        inputs = [x, y, angle, time_threshold, 0 if first or rospy.get_param('/hrisim/robot_obs', False) else 1]
+        inputs = [x, y, angle, time_threshold, 0 if first or rospy.get_param('/hrisim/robot_obs', False) else 1, P_OBS]
     else:
-        inputs = [x, y, 0, time_threshold, 0]
+        inputs = [x, y, 0, time_threshold, 0, P_OBS]
     p.exec_action('gotoobs', "_".join([str(_input) for _input in inputs]))
     
     
@@ -81,7 +82,6 @@ def Plan(p):
     ros_utils.wait_for_param("/peopleflow/timeday")
     rospy.set_param('/hrisim/robot_busy', False)
     PLAN_ON = True
-    
     while PLAN_ON:
         rospy.logerr("Planning..")
      
@@ -110,7 +110,7 @@ def Plan(p):
             
             # Publish +1 when reaching the final goal
             if len(QUEUE) == 0:
-                finish_task_service(task_id, constants.TaskResult.SUCCESS.value)  # 1 for success
+                finish_task_service(task_id, constants.TaskResult.SUCCESS.value, 1.0)  # 1 for success
 
     shutdown_service()    
 
@@ -164,6 +164,12 @@ if __name__ == "__main__":
     rospy.Subscriber("/hrisim/robot_closest_wp", String, cb_robot_closest_wp)
     rospy.Subscriber("/mobile_base_controller/odom", Odometry, cb_odom)
 
+
+    parser = argparse.ArgumentParser(description='Initialize robot parameters.')
+    parser.add_argument('--p_obs', type=float, required=True, help='Probability of obstacles.')
+    args = parser.parse_args()
+    P_OBS = args.p_obs
+    
     p.begin()
 
     Plan(p)

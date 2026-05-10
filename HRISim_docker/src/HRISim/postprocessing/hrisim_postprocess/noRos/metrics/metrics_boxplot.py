@@ -38,7 +38,7 @@ def plot_boxplot_with_p_value(data, title, ylabel, categories, background = Fals
     for cap in bp['caps']:
         cap.set_linewidth(1.5)
     
-    plt.xlim(left=-0.4)
+    # plt.xlim(left=-0.4)
     plt.title(f"{title}", fontdict={"fontsize": fontsize})
     plt.ylabel(ylabel, fontdict={"fontsize": fontsize})
     plt.grid(axis='y', linestyle='--', alpha=0.6)
@@ -64,7 +64,7 @@ def plot_boxplot_with_p_value(data, title, ylabel, categories, background = Fals
                     va="center", ha="left", fontsize=fontsize-1, color="black")  # Left-aligned
         
     if outdir is not None:
-        plt.savefig(os.path.join(outdir, f'{title.lower().replace(" ", "_")}_boxplot.pdf'))
+        plt.savefig(os.path.join(outdir, f'{title.lower().replace(" ", "_")}_boxplot.png'), dpi=300)
     else:
         plt.show()
     plt.tight_layout()

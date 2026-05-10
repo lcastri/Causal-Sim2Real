@@ -24,6 +24,7 @@ class gotoobs(AbstractAction):
         rospy.logwarn(f"STARTED goto " + " ".join(self.params))
         TIME_THRESHOLD = float(self.params[3])
         SPAWN_ENABLED = True if self.params[4] == '1' else False
+        P_OBS = float(self.params[5])
 
         if len(self.params) < 1:
             rospy.logwarn("Wrong use of action, pass the coordinates the robots needs to reach in /map frame as X_Y_Theta")
@@ -44,7 +45,7 @@ class gotoobs(AbstractAction):
 
             #! Dynamic obstacle spawning only if the next goal is not the last one
             if SPAWN_ENABLED:
-                if random.choices([True, False], [0.25, 0.75])[0]:
+                if random.choices([True, False], [P_OBS, 1 - P_OBS])[0]:
                     dynobs_spawn_service = rospy.ServiceProxy('/hrisim/obstacles/spawn', Empty)
                     dynobs_spawn_service()
             
