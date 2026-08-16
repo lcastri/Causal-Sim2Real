@@ -73,10 +73,9 @@ def getTaskDuration():
    
    
 if __name__ == "__main__":  
-    # TS = ["POSTER"]
-    TS = ["BUFFET"]
+    TS = ["S1", "S2"]
     for jj in TS:
-        SCENARIO = f"/home/hrisim/ros_ws/src/pedsim_ros/pedsim_simulator/scenarios/INB_3floor.xml"
+        SCENARIO = f"/home/hrisim/ros_ws/src/pedsim_ros/pedsim_simulator/scenarios/airport.xml"
         AGENTS, SCHEDULE = readScenario()
         
         for agent in AGENTS:

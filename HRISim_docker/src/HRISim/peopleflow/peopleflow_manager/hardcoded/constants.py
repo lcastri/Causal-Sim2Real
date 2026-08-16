@@ -7,8 +7,8 @@ class TaskResult(Enum):
 
 class TOD(Enum):
     STARTING = "STARTING"
-    POSTER = "POSTER"
-    BUFFET = "BUFFET"
+    POSTER = "S1"
+    BUFFET = "S2"
     OFF = "OFF"
 
 TODS = {t.value: i for i, t in enumerate(TOD)}

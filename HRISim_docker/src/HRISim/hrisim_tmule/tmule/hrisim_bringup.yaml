@@ -74,9 +74,8 @@ init_cmd: |
   export_default PRED_STEP "0.1"
 
   # Recording arguments
-  export_default DTOD "BUFFET"
+  export_default DTOD "S1"
   # export_default BAGNAME "EXP_CAUSAL_$DTOD"
-  export_default BAGNAME "EXP_BATTERY_03"
 
 windows:
   - name: env
@@ -99,27 +98,27 @@ windows:
         dynamic_duration:=$DYNAMIC_DURATION charging_time:=$CHARGING_TIME \
         obs_factor:=$OBS_FACTOR
       - 'rosrun robot_obs DynamicObstacle.py'
-  # - name: pedsim
-  #   tags: ['core']
-  #   panes:
-  #     - |
-  #       roslaunch peopleflow_bringup peopleflow_bringup.launch \
-  #       scenario:=$SCENARIO allow_task:=$ALLOW_TASK \
-  #       max_tasktime:=$MAX_TASKTIME robot_mode:=$ROBOT_MODE \
-  #       max_human_speed:=$MAX_HUMAN_SPEED robot_radius:=$ROBOT_RADIUS \
-  #       is_stuck_threshold:=$IS_STUCK_THRESHOLD force_obstacle:=$FORCE_OBSTACLE \
-  #       sigma_obstacle:=$SIGMA_OBSTACLE force_social:=$FORCE_SOCIAL init_time:=$DTOD
-  # - name: pedsim-utils
-  #   tags: ['extra']
-  #   panes:
-  #     - rosrun peopleflow_counter PeopleCounter.py
-  #     - rosrun peopleflow_graph_visualisation GraphVisualisation.py
-  # - name: monitoring
-  #   tags: ['extra']
-  #   panes:
-  #     - 'rosrun robot_task TaskInfoManager.py'
-  #     - 'rosrun robot_path_visualisation AstarVisualisation.py'
-  #     - 'rosrun hrisim_rviz overlay_visualiser.py'
+  - name: pedsim
+    tags: ['core']
+    panes:
+      - |
+        roslaunch peopleflow_bringup peopleflow_bringup.launch \
+        scenario:=$SCENARIO allow_task:=$ALLOW_TASK \
+        max_tasktime:=$MAX_TASKTIME robot_mode:=$ROBOT_MODE \
+        max_human_speed:=$MAX_HUMAN_SPEED robot_radius:=$ROBOT_RADIUS \
+        is_stuck_threshold:=$IS_STUCK_THRESHOLD force_obstacle:=$FORCE_OBSTACLE \
+        sigma_obstacle:=$SIGMA_OBSTACLE force_social:=$FORCE_SOCIAL init_time:=$DTOD
+  - name: pedsim-utils
+    tags: ['extra']
+    panes:
+      - rosrun peopleflow_counter PeopleCounter.py
+      - rosrun peopleflow_graph_visualisation GraphVisualisation.py
+  - name: monitoring
+    tags: ['extra']
+    panes:
+      - 'rosrun robot_task TaskInfoManager.py'
+      - 'rosrun robot_path_visualisation AstarVisualisation.py'
+      - 'rosrun hrisim_rviz overlay_visualiser.py'
   # - name: planning
   #   tags: ['core']
   #   panes:

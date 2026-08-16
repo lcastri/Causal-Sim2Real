@@ -1018,7 +1018,7 @@
       <pose>4.09345 0.047483 0 0 0 -1.57238</pose>
     </model>
     <model name='luggage'>
-      <static>0</static>
+      <static>1</static>
       <link name='link'>
         <inertial>
           <mass>3</mass>
@@ -1068,7 +1068,7 @@
       <pose>-6.01914 0.710806 0 0 -0 0</pose>
     </model>
     <model name='luggage_clone'>
-      <static>0</static>
+      <static>1</static>
       <link name='link'>
         <inertial>
           <mass>3</mass>
@@ -1118,7 +1118,7 @@
       <pose>-8.0004 2.96173 0.265899 3.1e-05 -0.006002 0.043282</pose>
     </model>
     <model name='luggage_clone_0'>
-      <static>0</static>
+      <static>1</static>
       <link name='link'>
         <inertial>
           <mass>3</mass>
@@ -1168,7 +1168,7 @@
       <pose>-7.96891 -0.536036 0.265899 3.1e-05 -0.006002 0.043282</pose>
     </model>
     <model name='luggage_clone_1'>
-      <static>0</static>
+      <static>1</static>
       <link name='link'>
         <inertial>
           <mass>3</mass>
@@ -1218,7 +1218,7 @@
       <pose>-6.28549 -3.0225 0.265899 3.1e-05 -0.006002 0.043282</pose>
     </model>
     <model name='luggage_clone_2'>
-      <static>0</static>
+      <static>1</static>
       <link name='link'>
         <inertial>
           <mass>3</mass>
@@ -1268,7 +1268,7 @@
       <pose>-2.86659 -2.96913 0.265899 3.1e-05 -0.006002 0.043282</pose>
     </model>
     <model name='luggage_clone_3'>
-      <static>0</static>
+      <static>1</static>
       <link name='link'>
         <inertial>
           <mass>3</mass>
@@ -1318,7 +1318,7 @@
       <pose>-0.5 0.113203 0.2659 0 -0 0</pose>
     </model>
     <model name='luggage_clone_4'>
-      <static>0</static>
+      <static>1</static>
       <link name='link'>
         <inertial>
           <mass>3</mass>
@@ -1368,7 +1368,7 @@
       <pose>-3.04034 2.4778 0.265899 3.1e-05 -0.006002 0.043282</pose>
     </model>
     <model name='luggage_clone_5'>
-      <static>0</static>
+      <static>1</static>
       <link name='link'>
         <inertial>
           <mass>3</mass>
@@ -1418,7 +1418,7 @@
       <pose>1.99174 -0.338961 0.265899 3.1e-05 -0.006002 0.043282</pose>
     </model>
     <model name='luggage_clone_6'>
-      <static>0</static>
+      <static>1</static>
       <link name='link'>
         <inertial>
           <mass>3</mass>
@@ -1468,7 +1468,7 @@
       <pose>3.99297 2.95447 0.265899 3.1e-05 -0.006002 0.043282</pose>
     </model>
     <model name='luggage_clone_7'>
-      <static>0</static>
+      <static>1</static>
       <link name='link'>
         <inertial>
           <mass>3</mass>
@@ -1518,7 +1518,7 @@
       <pose>3.93502 -3.0562 0.265899 3.1e-05 -0.006002 0.043282</pose>
     </model>
     <model name='luggage_clone_8'>
-      <static>0</static>
+      <static>1</static>
       <link name='link'>
         <inertial>
           <mass>3</mass>
@@ -3025,5 +3025,7 @@
       </link>
       <static>1</static>
     </model>
+    <plugin name="ActorPosesPlugin" filename="libActorPosesPlugin.so">
+    </plugin>
   </world>
 </sdf>
