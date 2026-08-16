@@ -11,9 +11,9 @@ echo "Building the Docker environment using docker compose..."
 echo "This will use 'Dockerfile' and 'docker-compose.yml' in the current directory."
 docker compose build
 
-echo " "
-echo "Removing old images..."
-docker image prune -f
+# echo " "
+# echo "Removing old images..."
+# docker image prune -f
 
 echo " "
 echo -e "${GREEN}✔ Docker environment built successfully!${NC}"

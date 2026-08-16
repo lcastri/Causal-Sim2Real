@@ -372,3 +372,6 @@ dist/
 /shared/*
 /utilities_ws/*
 *.vscode
+
+# Host-specific UID/GID for docker compose (see docker-compose.yaml)
+.env

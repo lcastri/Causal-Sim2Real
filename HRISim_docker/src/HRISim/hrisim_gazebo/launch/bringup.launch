@@ -8,7 +8,10 @@
   <arg name="ft_sensor"                 default="$(eval {'titanium': 'schunk-ft'}.get(arg('robot'), 'false'))"/>
   <arg name="laser_model"               default="sick-571"/>
   <arg name="camera_model"              default="orbbec-astra"/>
-  <arg name="gzpose"                    default="-x 0.0  -y   0.0 -z  0.0   -R 0.0 -P 0.0 -Y  0.0" />
+  <arg name="TIAGO_x"                   /> <!-- spawn pose, must be free space in the selected world -->
+  <arg name="TIAGO_y"                   />
+  <arg name="TIAGO_Y"                   />
+  <arg name="gzpose"                    default="-x $(arg TIAGO_x) -y $(arg TIAGO_y) -z 0.0 -R 0.0 -P 0.0 -Y $(arg TIAGO_Y)" />
   <arg name="public_sim"                default="true"/>
   <arg name="base_type"                 default="pmb2"/>
   <arg name="planner"                   default="base" />

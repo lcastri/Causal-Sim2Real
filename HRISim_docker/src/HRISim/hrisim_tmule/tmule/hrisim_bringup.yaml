@@ -42,7 +42,12 @@ init_cmd: |
   export_default WORLD "airport"
 
   # export_default MAP "$HOME/.pal/tiago_maps/configurations/$WORLD"
-  export_default GAZEBO_GUI "false"
+  export_default GAZEBO_GUI "true"
+
+  # TIAGo spawn pose: WP C1 in the airport north corridor, ~1 m clear of conveyors and bins
+  export_default TIAGO_x "0.3"
+  export_default TIAGO_y "2.5"
+  export_default TIAGO_Y "0.0"
   export_default MAX_STEP_SIZE "0.001"
   export_default REAL_TIME_UPDATE_RATE "0"
 
@@ -81,7 +86,7 @@ windows:
   - name: core
     tags: ['core']
     panes:
-      - roslaunch hrisim_gazebo bringup.launch gui:=$GAZEBO_GUI robot:=$TIAGO_TYPE public_sim:=true world:=$WORLD
+      - roslaunch hrisim_gazebo bringup.launch gui:=$GAZEBO_GUI robot:=$TIAGO_TYPE public_sim:=true world:=$WORLD TIAGO_x:=$TIAGO_x TIAGO_y:=$TIAGO_y TIAGO_Y:=$TIAGO_Y
   - name: robot_utils
     tags: ['extra']
     panes:
@@ -94,27 +99,27 @@ windows:
         dynamic_duration:=$DYNAMIC_DURATION charging_time:=$CHARGING_TIME \
         obs_factor:=$OBS_FACTOR
       - 'rosrun robot_obs DynamicObstacle.py'
-  - name: pedsim
-    tags: ['core']
-    panes:
-      - |
-        roslaunch peopleflow_bringup peopleflow_bringup.launch \
-        scenario:=$SCENARIO allow_task:=$ALLOW_TASK \
-        max_tasktime:=$MAX_TASKTIME robot_mode:=$ROBOT_MODE \
-        max_human_speed:=$MAX_HUMAN_SPEED robot_radius:=$ROBOT_RADIUS \
-        is_stuck_threshold:=$IS_STUCK_THRESHOLD force_obstacle:=$FORCE_OBSTACLE \
-        sigma_obstacle:=$SIGMA_OBSTACLE force_social:=$FORCE_SOCIAL init_time:=$DTOD
-  - name: pedsim-utils
-    tags: ['extra']
-    panes:
-      - rosrun peopleflow_counter PeopleCounter.py
-      - rosrun peopleflow_graph_visualisation GraphVisualisation.py
-  - name: monitoring
-    tags: ['extra']
-    panes:
-      - 'rosrun robot_task TaskInfoManager.py'
-      - 'rosrun robot_path_visualisation AstarVisualisation.py'
-      - 'rosrun hrisim_rviz overlay_visualiser.py'
+  # - name: pedsim
+  #   tags: ['core']
+  #   panes:
+  #     - |
+  #       roslaunch peopleflow_bringup peopleflow_bringup.launch \
+  #       scenario:=$SCENARIO allow_task:=$ALLOW_TASK \
+  #       max_tasktime:=$MAX_TASKTIME robot_mode:=$ROBOT_MODE \
+  #       max_human_speed:=$MAX_HUMAN_SPEED robot_radius:=$ROBOT_RADIUS \
+  #       is_stuck_threshold:=$IS_STUCK_THRESHOLD force_obstacle:=$FORCE_OBSTACLE \
+  #       sigma_obstacle:=$SIGMA_OBSTACLE force_social:=$FORCE_SOCIAL init_time:=$DTOD
+  # - name: pedsim-utils
+  #   tags: ['extra']
+  #   panes:
+  #     - rosrun peopleflow_counter PeopleCounter.py
+  #     - rosrun peopleflow_graph_visualisation GraphVisualisation.py
+  # - name: monitoring
+  #   tags: ['extra']
+  #   panes:
+  #     - 'rosrun robot_task TaskInfoManager.py'
+  #     - 'rosrun robot_path_visualisation AstarVisualisation.py'
+  #     - 'rosrun hrisim_rviz overlay_visualiser.py'
   # - name: planning
   #   tags: ['core']
   #   panes:
