@@ -39,10 +39,10 @@ init_cmd: |
   export_default P_OBS "0.05"
 
   # Gazebo arguments
-  export_default WORLD "INB_3floor"
+  export_default WORLD "airport"
 
   # export_default MAP "$HOME/.pal/tiago_maps/configurations/$WORLD"
-  export_default GAZEBO_GUI "true"
+  export_default GAZEBO_GUI "false"
   export_default MAX_STEP_SIZE "0.001"
   export_default REAL_TIME_UPDATE_RATE "0"
 
@@ -65,7 +65,7 @@ init_cmd: |
   export_default FORCE_SOCIAL "10.0"
 
   # CausalFlow arguments
-  export_default CIE "CIE-sim"
+  export_default CIE "CIE-sim-airport"
   export_default PRED_STEP "0.1"
 
   # Recording arguments
@@ -115,20 +115,20 @@ windows:
       - 'rosrun robot_task TaskInfoManager.py'
       - 'rosrun robot_path_visualisation AstarVisualisation.py'
       - 'rosrun hrisim_rviz overlay_visualiser.py'
-  - name: planning
-    tags: ['core']
-    panes:
-      - |
-        roslaunch pnp_ros pnp_ros.launch \
-        plans_folder:=$PNP_PLANS \
-        actions_folder:=$PNP_ACTIONS \
-        conditions_folder:=$PNP_CONDITIONS
-      - |
-        rosparam set /hrisim/abort_time_threshold $ABORT_TIME_THRESHOLD && \
-        roscd hrisim_plans/scripts && \
-        python TIAGo_exploration_plan.py --p_obs=$P_OBS
-        # python TIAGo_noncausal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
-        # python TIAGo_causal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
+  # - name: planning
+  #   tags: ['core']
+  #   panes:
+  #     - |
+  #       roslaunch pnp_ros pnp_ros.launch \
+  #       plans_folder:=$PNP_PLANS \
+  #       actions_folder:=$PNP_ACTIONS \
+  #       conditions_folder:=$PNP_CONDITIONS
+  #     - |
+  #       rosparam set /hrisim/abort_time_threshold $ABORT_TIME_THRESHOLD && \
+  #       roscd hrisim_plans/scripts && \
+  #       python TIAGo_exploration_plan.py --p_obs=$P_OBS
+  #       # python TIAGo_noncausal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
+  #       # python TIAGo_causal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
   # - name: data
   #   tags: ['exp']
   #   panes:
