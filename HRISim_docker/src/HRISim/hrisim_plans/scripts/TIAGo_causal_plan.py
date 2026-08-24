@@ -69,9 +69,9 @@ def send_goal(p, next_dest, nextnext_dest=None, time_threshold=-1, first=False):
     if nextnext_dest is not None:
         x2, y2 = pos[nextnext_dest]
         angle = math.atan2(y2-y, x2-x)
-        inputs = [x, y, angle, time_threshold, 1 if not first and not rospy.get_param('/hrisim/robot_obs', False) else 0]
+        inputs = [x, y, angle, time_threshold, 1 if not first and not rospy.get_param('/hrisim/robot_obs', False) else 0, P_OBS]
     else:
-        inputs = [x, y, 0, time_threshold, 0]
+        inputs = [x, y, 0, time_threshold, 0, P_OBS]
     p.exec_action('gotoobs', "_".join([str(_input) for _input in inputs]))
     
     
@@ -485,10 +485,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Initialize robot parameters.')
     parser.add_argument('--init_time', type=str, required=True, help='Initial time to start the plan.')
     parser.add_argument('--init_battery', type=float, required=True, help='Initial battery level.')
+    parser.add_argument('--p_obs', type=float, required=True, help='Probability of obstacle.')
     args = parser.parse_args()
     INIT_TIME = args.init_time
     INIT_BATTERY = args.init_battery
-    
+    P_OBS = args.p_obs
+
     p.begin()
 
     Plan(p)

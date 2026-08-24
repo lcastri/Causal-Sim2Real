@@ -8202,7 +8202,7 @@
       <adddest name="out1" p="0" std="0" />
     </time>
     <!-- POSTER -->
-    <time name="S1" duration="86400">
+    <!-- <time name="S1" duration="86400">
       <adddest name="A1" p="0" std="0" />
       <adddest name="B1" p="0" std="0" />
       <adddest name="C1" p="0" std="0" />
@@ -8230,7 +8230,7 @@
       <adddest name="door2" p="0" std="0" />
       <adddest name="out6" p="0" std="0" />
       <adddest name="out1" p="0" std="0" />
-    </time>
+    </time> -->
     <!-- BUFFET -->
     <time name="S2" duration="86400">
       <adddest name="A1" p="0" std="0" />

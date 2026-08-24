@@ -1,15 +1,12 @@
+# import math
 import os
 import pandas as pd
-import copy
+# import numpy as np
+# import matplotlib.pyplot as plt
+# from scipy.fft import fft, fftfreq
+# from scipy.signal import butter, filtfilt
+# import copy
 from enum import Enum
-
-class TOD(Enum):
-    STARTING = "STARTING"
-    POSTER = "POSTER"
-    BUFFET = "BUFFET"
-    OFF = "OFF"
-
-TODS = {t.value: i for i, t in enumerate(TOD)}
 
 class WP(Enum):
     A1 = "A1"
@@ -44,32 +41,27 @@ class WP(Enum):
 WPS = {wp.value: i for i, wp in enumerate(WP)}
 ID_TO_WP = {v: k for k, v in WPS.items()}  
   
-
 def get_initrow(df):
     for r in range(len(df)):
         if (df.iloc[r]["G_X"] != -1000 and df.iloc[r]["G_Y"] != -1000 and df.iloc[r]["R_B"] != 0 and df.iloc[r].notnull().all()):
             return r
-
-
+        
 SF = 10 #Hz
 INDIR = '/home/hrisim/ros_ws/src/HRISim/postprocessing/hrisim_postprocess/csv/'
-OUTDIR = '/home/hrisim/ros_ws/src/HRISim/postprocessing/hrisim_postprocess/csv_pp-2/'
-BAGNAME= 'DISCOVERY'
+OUTDIR = '/home/hrisim/ros_ws/src/HRISim/postprocessing/hrisim_postprocess/csv_pp-1/'
+BAGNAME= ['S1', 'S2']
 STEP = 1
         
-for tod in TOD:
-    if tod is TOD.STARTING: continue
-    print(f"Postprocessing {BAGNAME}_{tod.value}")
-    DF = pd.read_csv(os.path.join(INDIR, f"{BAGNAME}_{tod.value}", f"{BAGNAME}_{tod.value}.csv"))
+for bag in BAGNAME:
+    print(f"Subsampling {bag}")
+    DF = pd.read_csv(os.path.join(INDIR, f"{bag}", f"{bag}.csv"))
     
     # Remove initial rows with missing or invalid data
     r = get_initrow(DF)
     DF = pd.DataFrame(DF.values[r:,:], columns=DF.columns)
     DF.reset_index(drop=True, inplace=True)
     
-    ###########################################################################
-    # Subsampling
-    ###########################################################################
+    # Subsample the DataFrame using the Static method
     df_sub = DF.iloc[::STEP].copy()
     df_sub.reset_index(drop=True, inplace=True)
     
@@ -80,7 +72,7 @@ for tod in TOD:
     df_sub['BC'] = df_sub['BC'].fillna(0.0)
     
     df_sub['DIST'] = ((df_sub['R_X']-df_sub['G_X'])**2 + (df_sub['R_Y']-df_sub['G_Y'])**2)**0.5
-    
+        
     ###########################################################################
     # FILTERING STRATEGY: Remove acceleration and braking phases to focus on cruising behavior
     ###########################################################################
@@ -110,20 +102,20 @@ for tod in TOD:
     df_sub.drop(columns=['goal_group', 'goal_row_number'], inplace=True)
     df_sub.reset_index(drop=True, inplace=True)
     
-    
     for wp in WP:
-        WDDF = copy.deepcopy(df_sub)
-        WDDF['PD_WP'] = df_sub[f"{wp.value}_PD"]
-        WDDF['WP'] = WPS[wp.value]
+        WDDF = pd.DataFrame()
+        WDDF['S'] = df_sub['TOD']
+        WDDF['W'] = WPS[wp.value]
+        WDDF['V'] = df_sub['R_V']
+        WDDF['B'] = df_sub['R_B']
+        WDDF['O'] = df_sub['OBS']
+        WDDF['L'] = df_sub['BC']
+        WDDF["D"] = df_sub[f"{wp.value}_PD"]
         
-        # Filter rows where R_WP == WP
-        WDDF = WDDF[WDDF['R_WP'] == WPS[wp.value]]
-            
         # Save specific columns      
-        WDDF.rename(columns={'TOD': 'S', 'R_WP': 'R_W', 'WP': 'W', 'R_V': 'V', 'R_B': 'B', 'OBS': 'O', 'PD_WP': 'D', 'BC': 'L'}, inplace=True)
-        selected_clmns = ['S', 'W', 'V', 'B', 'L', 'O', 'D', 'DIST']
-           
-        output_dir = os.path.join(OUTDIR, f"{BAGNAME}_{tod.value}")
+        general_columns_name = ['S', 'W', 'V', 'B', 'L', 'O', 'D']
+    
+        output_dir = os.path.join(OUTDIR, f"{bag}")
         os.makedirs(output_dir, exist_ok=True)
-        WDDF[selected_clmns].to_csv(os.path.join(output_dir, f"{BAGNAME}_{tod.value}_{wp.value}.csv"), index=False)
-        print(f"Saved processed data for {BAGNAME}_{tod.value}_{wp.value}.csv")
+        WDDF[general_columns_name].to_csv(os.path.join(output_dir, f"{bag}_{wp.value}.csv"), index=False)
+        print(f"Saved processed data to {output_dir}/{bag}_{wp.value}.csv")

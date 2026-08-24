@@ -36,16 +36,14 @@ init_cmd: |
   export_default CHARGING_TIME "2"
   export_default ABORT_TIME_THRESHOLD "45"
   export_default OBS_FACTOR "5"
-  export_default P_OBS "0.05"
+  export_default P_OBS "0.25"
 
   # Gazebo arguments
   export_default WORLD "airport"
 
   # export_default MAP "$HOME/.pal/tiago_maps/configurations/$WORLD"
-  export_default GAZEBO_GUI "true"
-
-  # TIAGo spawn pose: WP C1 in the airport north corridor, ~1 m clear of conveyors and bins
-  export_default TIAGO_x "0.3"
+  export_default GAZEBO_GUI "false"
+  export_default TIAGO_x "3"
   export_default TIAGO_y "2.5"
   export_default TIAGO_Y "0.0"
   export_default MAX_STEP_SIZE "0.001"
@@ -70,12 +68,12 @@ init_cmd: |
   export_default FORCE_SOCIAL "10.0"
 
   # CausalFlow arguments
-  export_default CIE "CIE-sim-airport"
+  export_default CIE "CIE_RAL_rebuttal"
   export_default PRED_STEP "0.1"
 
   # Recording arguments
-  export_default DTOD "S1"
-  # export_default BAGNAME "EXP_CAUSAL_$DTOD"
+  export_default DTOD "S2"
+  export_default BAGNAME "EXP_SOCIAL_$DTOD"
 
 windows:
   - name: env
@@ -108,6 +106,7 @@ windows:
         max_human_speed:=$MAX_HUMAN_SPEED robot_radius:=$ROBOT_RADIUS \
         is_stuck_threshold:=$IS_STUCK_THRESHOLD force_obstacle:=$FORCE_OBSTACLE \
         sigma_obstacle:=$SIGMA_OBSTACLE force_social:=$FORCE_SOCIAL init_time:=$DTOD
+      - 'rosrun peopleflow_manager pedsim_to_people.py'
   - name: pedsim-utils
     tags: ['extra']
     panes:
@@ -119,25 +118,26 @@ windows:
       - 'rosrun robot_task TaskInfoManager.py'
       - 'rosrun robot_path_visualisation AstarVisualisation.py'
       - 'rosrun hrisim_rviz overlay_visualiser.py'
-  # - name: planning
-  #   tags: ['core']
-  #   panes:
-  #     - |
-  #       roslaunch pnp_ros pnp_ros.launch \
-  #       plans_folder:=$PNP_PLANS \
-  #       actions_folder:=$PNP_ACTIONS \
-  #       conditions_folder:=$PNP_CONDITIONS
-  #     - |
-  #       rosparam set /hrisim/abort_time_threshold $ABORT_TIME_THRESHOLD && \
-  #       roscd hrisim_plans/scripts && \
-  #       python TIAGo_exploration_plan.py --p_obs=$P_OBS
-  #       # python TIAGo_noncausal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
-  #       # python TIAGo_causal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
-  # - name: data
-  #   tags: ['exp']
-  #   panes:
-  #     - roslaunch hrisim_recording record.launch bagname:=$BAGNAME desired_tod:=$DTOD
-  # - name: prediction
-  #   tags: ['exp']
-  #   panes:
-  #     - 'roslaunch hrisim_prediction_manager prediction_manager.launch CIE:=$CIE pred_step:=$PRED_STEP'
+  - name: obstacle
+    tags: ['obs']
+    panes: 
+      - 'rosrun robot_obs DynamicObstacle.py'
+  - name: planning
+    tags: ['core']
+    panes:
+      - |
+        roslaunch pnp_ros pnp_ros.launch \
+        plans_folder:=$PNP_PLANS \
+        actions_folder:=$PNP_ACTIONS \
+        conditions_folder:=$PNP_CONDITIONS
+      - |
+        rosparam set /hrisim/abort_time_threshold $ABORT_TIME_THRESHOLD && \
+        roscd hrisim_plans/scripts && \
+        # python TIAGo_exploration_plan.py --p_obs=$P_OBS
+        python TIAGo_noncausal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY --p_obs=$P_OBS
+        # python TIAGo_causal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY --p_obs=$P_OBS
+  - name: prediction
+    tags: ['exp']
+    panes:
+      - roslaunch hrisim_recording record.launch bagname:=$BAGNAME desired_tod:=$DTOD
+      # - 'roslaunch hrisim_prediction_manager prediction_manager.launch CIE:=$CIE pred_step:=$PRED_STEP'

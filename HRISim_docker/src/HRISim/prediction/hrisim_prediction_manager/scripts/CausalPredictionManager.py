@@ -84,8 +84,8 @@ class PredictionManager:
             cm = pyc.CausalModel(bn)
             self.CIE[wp] = {'audit': AUDITs[wp], 'd': Ds[wp], 'bn': bn, 'cm': cm}
             
-        quantiles_V, edges_V, midpoints_V = get_info(Ds['r1'], AUDITs['r1'], "V") # r1 has been chosen as random wp
-        quantiles_L, edges_L, midpoints_L = get_info(Ds['r1'], AUDITs['r1'], "L") # r1 has been chosen as random wp
+        quantiles_V, edges_V, midpoints_V = get_info(Ds['A1'], AUDITs['A1'], "V0") # r1 has been chosen as random wp
+        quantiles_L, edges_L, midpoints_L = get_info(Ds['A1'], AUDITs['A1'], "L0") # r1 has been chosen as random wp
         self.V_info = {'quantiles': quantiles_V, 'edges': edges_V, 'midpoints': midpoints_V}
         self.L_info = {'quantiles': quantiles_L, 'edges': edges_L, 'midpoints': midpoints_L}
                
@@ -180,8 +180,8 @@ class PredictionManager:
                                         
         # --- CausalModel prediction ---
         cm = self.CIE[wp]['cm']
-        evidence = {"V": RV_bin_idx, "S": tod_bin, "W": wp_bin}
-        _, adj, _ = pyc.causalImpact(cm, on="L", doing="V", knowing={"W", "S"}, values=evidence)
+        evidence = {"V0": RV_bin_idx, "S0": tod_bin, "W0": wp_bin}
+        _, adj, _ = pyc.causalImpact(cm, on="L0", doing="V0", knowing={"W0", "S0"}, values=evidence)
         posterior_causal = adj.toarray()
         pred_causal = sum(posterior_causal[j] * self.L_info['midpoints'][j] for j in range(len(posterior_causal)))
                         
@@ -196,11 +196,11 @@ class PredictionManager:
         cm = self.CIE[wp]['cm']
         dwp = self.CIE[wp]['d']
                
-        _, _, midpoints_PD = get_info(dwp, self.CIE[wp]['audit'], 'D')
+        _, _, midpoints_PD = get_info(dwp, self.CIE[wp]['audit'], 'D0')
       
         # --- CausalModel prediction ---
-        evidence = {"S": tod_bin, "W": wp_bin}
-        _, adj, _ = pyc.causalImpact(cm, on="D", doing="S", knowing={"W"}, values=evidence)
+        evidence = {"S0": tod_bin, "W0": wp_bin}
+        _, adj, _ = pyc.causalImpact(cm, on="D0", doing="S0", knowing={"W0"}, values=evidence)
         posterior_causal = adj.toarray()
         pred_causal = sum(posterior_causal[j] * midpoints_PD[j] for j in range(len(posterior_causal)))
 
