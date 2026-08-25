@@ -42,7 +42,7 @@ init_cmd: |
   export_default WORLD "INB_3floor"
 
   # export_default MAP "$HOME/.pal/tiago_maps/configurations/$WORLD"
-  export_default GAZEBO_GUI "true"
+  export_default GAZEBO_GUI "false"
   export_default MAX_STEP_SIZE "0.001"
   export_default REAL_TIME_UPDATE_RATE "0"
 
@@ -70,8 +70,7 @@ init_cmd: |
 
   # Recording arguments
   export_default DTOD "BUFFET"
-  # export_default BAGNAME "EXP_CAUSAL_$DTOD"
-  export_default BAGNAME "EXP_BATTERY_03"
+  export_default BAGNAME "EXP_SOCIAL_$DTOD"
 
 windows:
   - name: env
@@ -104,6 +103,7 @@ windows:
         max_human_speed:=$MAX_HUMAN_SPEED robot_radius:=$ROBOT_RADIUS \
         is_stuck_threshold:=$IS_STUCK_THRESHOLD force_obstacle:=$FORCE_OBSTACLE \
         sigma_obstacle:=$SIGMA_OBSTACLE force_social:=$FORCE_SOCIAL init_time:=$DTOD
+      - rosrun peopleflow_pedsim_bridge pedsim_to_people.py 
   - name: pedsim-utils
     tags: ['extra']
     panes:
@@ -126,13 +126,13 @@ windows:
       - |
         rosparam set /hrisim/abort_time_threshold $ABORT_TIME_THRESHOLD && \
         roscd hrisim_plans/scripts && \
-        python TIAGo_exploration_plan.py --p_obs=$P_OBS
-        # python TIAGo_noncausal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
+        # python TIAGo_exploration_plan.py --p_obs=$P_OBS
+        python TIAGo_noncausal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY --p_obs=$P_OBS
         # python TIAGo_causal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
-  # - name: data
-  #   tags: ['exp']
-  #   panes:
-  #     - roslaunch hrisim_recording record.launch bagname:=$BAGNAME desired_tod:=$DTOD
+  - name: data
+    tags: ['exp']
+    panes:
+      - roslaunch hrisim_recording record.launch bagname:=$BAGNAME desired_tod:=$DTOD
   # - name: prediction
   #   tags: ['exp']
   #   panes:
