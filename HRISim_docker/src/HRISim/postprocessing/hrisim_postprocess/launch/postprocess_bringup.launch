@@ -2,8 +2,8 @@
 
   <arg name="bagname"/>
   <arg name="tod"/>
-  <!-- <arg name="scenario" default="INB_3floor"/> -->
-  <arg name="scenario" default="warehouse"/>
+  <arg name="scenario" default="INB_3floor"/>
+  <!-- <arg name="scenario" default="warehouse"/> -->
   <arg name="playback_speed" default="10" />
 
   <!-- rosbags play -->
@@ -12,8 +12,8 @@
         args="--clock -r $(arg playback_speed) $(find hrisim_postprocess)/bags/$(arg bagname).bag"/>
 
   <!-- Extracting data -->
-  <!-- <node pkg="hrisim_postprocess" type="data_extractor.py" name="hrisim_postprocess" output="screen" > -->
-  <node pkg="hrisim_postprocess" type="data_extractor-battery.py" name="hrisim_postprocess" output="screen" >
+  <node pkg="hrisim_postprocess" type="data_extractor.py" name="hrisim_postprocess" output="screen" >
+  <!-- <node pkg="hrisim_postprocess" type="data_extractor-battery.py" name="hrisim_postprocess" output="screen" > -->
       <param name="bagname" value="$(arg bagname)" />
       <param name="tod" value="$(arg tod)" />
       <param name="node_path" value="$(find hrisim_postprocess)" />
