@@ -7,8 +7,8 @@ from metrics_utils import *
 
 # Function to plot boxplots with p-value annotations
 def plot_boxplot_with_p_value(data, title, ylabel, categories, background = False, outdir = None):
-    fontsize = 20
-    plt.figure(figsize=(10, 6))
+    fontsize = 16
+    plt.figure(figsize=(12, 6))
     ax = plt.gca()
 
     # Define colors for baseline (blue) and causal (orange)
@@ -16,6 +16,8 @@ def plot_boxplot_with_p_value(data, title, ylabel, categories, background = Fals
     for bag in BAGNAMES:
         if 'NONCAUSAL' in bag:
             box_colors.append('#ADD8E6')
+        elif 'SOCIAL' in bag:
+            box_colors.append('#ADF1AD')
         else:
             box_colors.append('#FFD9B3')
     
@@ -38,7 +40,7 @@ def plot_boxplot_with_p_value(data, title, ylabel, categories, background = Fals
     for cap in bp['caps']:
         cap.set_linewidth(1.5)
     
-    # plt.xlim(left=-0.4)
+    # plt.xlim(left=-0.3)
     plt.title(f"{title}", fontdict={"fontsize": fontsize})
     plt.ylabel(ylabel, fontdict={"fontsize": fontsize})
     plt.grid(axis='y', linestyle='--', alpha=0.6)
@@ -64,15 +66,20 @@ def plot_boxplot_with_p_value(data, title, ylabel, categories, background = Fals
                     va="center", ha="left", fontsize=fontsize-1, color="black")  # Left-aligned
         
     if outdir is not None:
-        plt.savefig(os.path.join(outdir, f'{title.lower().replace(" ", "_")}_boxplot.png'), dpi=300)
+        plt.savefig(os.path.join(outdir, f'{title.lower().replace(" ", "_")}_boxplot.svg'), dpi=300)
     else:
         plt.show()
     plt.tight_layout()
     plt.close()
 
 INDIR = '/home/hrisim/ros_ws/src/HRISim/postprocessing/hrisim_postprocess/csv/'
-BAGNAMES = ['REASONING_NONCAUSAL_POSTER', 'REASONING_CAUSAL_POSTER', 'REASONING_NONCAUSAL_BUFFET', 'REASONING_CAUSAL_BUFFET']
-CATEGORIES = {'REASONING_NONCAUSAL_POSTER': 'baseline-S1', 'REASONING_CAUSAL_POSTER': 'causal-S1', 'REASONING_NONCAUSAL_BUFFET': 'baseline-S2', 'REASONING_CAUSAL_BUFFET': 'causal-S2'}
+
+BAGNAMES = ['REASONING_NONCAUSAL_S1', 'REASONING_SOCIAL_S1', 'REASONING_CAUSAL_S1', 'REASONING_NONCAUSAL_S2', 'REASONING_SOCIAL_S2', 'REASONING_CAUSAL_S2']
+CATEGORIES = {'REASONING_NONCAUSAL_S1': 'base-S1b', 'REASONING_SOCIAL_S1': 'social-S1b', 'REASONING_CAUSAL_S1': 'causal-S1b', 'REASONING_NONCAUSAL_S2': 'base-S2b', 'REASONING_SOCIAL_S2': 'social-S2b', 'REASONING_CAUSAL_S2': 'causal-S2b'}
+
+# BAGNAMES = ['REASONING_NONCAUSAL_POSTER', 'REASONING_SOCIAL_POSTER', 'REASONING_CAUSAL_POSTER', 'REASONING_NONCAUSAL_BUFFET', 'REASONING_SOCIAL_BUFFET', 'REASONING_CAUSAL_BUFFET']
+# CATEGORIES = {'REASONING_NONCAUSAL_POSTER': 'base-S1a', 'REASONING_SOCIAL_POSTER': 'social-S1a', 'REASONING_CAUSAL_POSTER': 'causal-S1a', 'REASONING_NONCAUSAL_BUFFET': 'base-S1b', 'REASONING_SOCIAL_BUFFET': 'social-S1b', 'REASONING_CAUSAL_BUFFET': 'causal-S1b'}
+
 OUTDIR = '/home/hrisim/ros_ws/src/HRISim/postprocessing/hrisim_postprocess/results/'
 os.makedirs(OUTDIR, exist_ok=True)
 
@@ -105,5 +112,5 @@ for metric_type, metric_list in metrics.items():
     print(metric_type)
     for metric_name in metric_list:
         data = eval(metric_type)  # Get the data dictionary dynamically
-        # plot_boxplot_with_p_value(data, metric_name, "m", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)
-        plot_boxplot_with_p_value(data, metric_name, "Completion Ratio", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)
+        plot_boxplot_with_p_value(data, metric_name, "m", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)
+        # plot_boxplot_with_p_value(data, metric_name, "Completion Ratio", CATEGORIES, background = metric_type == "proxemics_metrics", outdir=OUTDIR)

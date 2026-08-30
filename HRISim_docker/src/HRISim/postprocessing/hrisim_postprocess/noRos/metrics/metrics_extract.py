@@ -11,8 +11,8 @@ from enum import Enum
 
 class TOD(Enum):
     STARTING = "STARTING"
-    POSTER = "POSTER"
-    BUFFET = "BUFFET"
+    POSTER = "S1"
+    BUFFET = "S2"
     OFF = "OFF"
 
 TODS = {t.value: i for i, t in enumerate(TOD)}
@@ -52,8 +52,9 @@ WPS = {wp.value: i for i, wp in enumerate(WP)}
 
 INDIR = '/home/hrisim/ros_ws/src/HRISim/postprocessing/hrisim_postprocess/csv/'
 # BAGNAME= ['REASONING_CAUSAL_POSTER', 'REASONING_CAUSAL_BUFFET']
-BAGNAME= ['REASONING_NONCAUSAL_POSTER', 'REASONING_NONCAUSAL_BUFFET', 'REASONING_CAUSAL_POSTER', 'REASONING_CAUSAL_BUFFET']
-SCENARIO = 'INB_3floor'
+# BAGNAME= ['REASONING_NONCAUSAL_S1', 'REASONING_NONCAUSAL_S2', 'REASONING_CAUSAL_S1', 'REASONING_CAUSAL_S2', 'REASONING_SOCIAL_S1', 'REASONING_SOCIAL_S2']
+BAGNAME= ['REASONING_SOCIAL_S1', 'REASONING_SOCIAL_S2']
+SCENARIO = 'airport'
 WPS_COORD = readScenario(SCENARIO)
 
 Astar_time = 0.75

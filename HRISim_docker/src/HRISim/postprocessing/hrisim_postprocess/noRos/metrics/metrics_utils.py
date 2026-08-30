@@ -395,7 +395,7 @@ def plot_stacked_bar(metrics_dict, title, ylabel, xTickLabel, bar_width=0.1, off
     plt.close()
 
 
-def plot_stacked_bar_hatched(metrics_dict, title, ylabel, xTickLabel, bar_width=0.1, offset=0.01, figsize=(10, 8), fontsize=25, showSubclass=False, step=10, tod=None, outdir=None, noPerc=False):
+def plot_stacked_bar_hatched(metrics_dict, title, ylabel, xTickLabel, bar_width=0.1, offset=0.01, figsize=(14, 8), fontsize=25, showSubclass=False, step=10, tod=None, outdir=None, noPerc=False):
     """
     Plot stacked bars with hatch patterns for components and colors for categories.
     - Components use hatch patterns: Success/Effective/Active/Planned = vertical lines (///)
@@ -417,8 +417,10 @@ def plot_stacked_bar_hatched(metrics_dict, title, ylabel, xTickLabel, bar_width=
     }
     category_colors = {}
     for cat in categories:
-        if 'baseline' in cat.lower() or 'noncausal' in cat.lower():
+        if 'base' in xTickLabel[cat].lower():
             category_colors[cat] = '#ADD8E6'  # Light blue (softer, more print-friendly)
+        elif 'social' in xTickLabel[cat].lower():
+            category_colors[cat] = "#ADF1AD"  # Light green (softer, more print-friendly)
         else:
             category_colors[cat] = '#FFD9B3'  # Light peach/orange (softer, more print-friendly)
     
@@ -475,7 +477,7 @@ def plot_stacked_bar_hatched(metrics_dict, title, ylabel, xTickLabel, bar_width=
 
     # Configure x-axis and labels
     ax.set_xticks(x_ticks)
-    ax.set_xticklabels([xTickLabel[cat] for cat in categories], fontsize=24)
+    ax.set_xticklabels([xTickLabel[cat] for cat in categories], fontsize=23)
     ax.tick_params(axis='y', labelsize=fontsize)
 
     ax.set_ylabel(ylabel, fontsize=fontsize)
@@ -490,6 +492,7 @@ def plot_stacked_bar_hatched(metrics_dict, title, ylabel, xTickLabel, bar_width=
         legend_elements.append(Patch(facecolor='gray', hatch=hatch, edgecolor='black', label=f"${component}$"))
     
     legend_elements.append(Line2D([0], [0], marker='s', color='w', markerfacecolor='#ADD8E6', markersize=15, label='Baseline'))
+    legend_elements.append(Line2D([0], [0], marker='s', color='w', markerfacecolor='#ADF1AD', markersize=15, label='Social'))
     legend_elements.append(Line2D([0], [0], marker='s', color='w', markerfacecolor='#FFD9B3', markersize=15, label='Causal'))
     
     ax.legend(handles=legend_elements, loc='upper center', ncol=len(legend_elements), fontsize=20,
@@ -502,7 +505,7 @@ def plot_stacked_bar_hatched(metrics_dict, title, ylabel, xTickLabel, bar_width=
 
     fig.tight_layout()
     if outdir is not None:
-        plt.savefig(f"{outdir}/{f'{tod}-{title}' if tod is not None else f'{title}'}.svg", dpi=300, bbox_inches="tight")
+        plt.savefig(f"{outdir}/{f'{tod}-{title}' if tod is not None else f'{title}'}.png", dpi=300, bbox_inches="tight")
     else:
         plt.show()
     plt.close()
