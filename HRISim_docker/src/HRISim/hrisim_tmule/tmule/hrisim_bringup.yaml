@@ -36,7 +36,7 @@ init_cmd: |
   export_default CHARGING_TIME "2"
   export_default ABORT_TIME_THRESHOLD "45"
   export_default OBS_FACTOR "5"
-  export_default P_OBS "0.05"
+  export_default P_OBS "0.25"
 
   # Gazebo arguments
   export_default WORLD "INB_3floor"
@@ -103,7 +103,7 @@ windows:
         max_human_speed:=$MAX_HUMAN_SPEED robot_radius:=$ROBOT_RADIUS \
         is_stuck_threshold:=$IS_STUCK_THRESHOLD force_obstacle:=$FORCE_OBSTACLE \
         sigma_obstacle:=$SIGMA_OBSTACLE force_social:=$FORCE_SOCIAL init_time:=$DTOD
-      - rosrun peopleflow_pedsim_bridge pedsim_to_people.py 
+      - rosrun peopleflow_manager pedsim_to_people.py 
   - name: pedsim-utils
     tags: ['extra']
     panes:
@@ -127,7 +127,8 @@ windows:
         rosparam set /hrisim/abort_time_threshold $ABORT_TIME_THRESHOLD && \
         roscd hrisim_plans/scripts && \
         # python TIAGo_exploration_plan.py --p_obs=$P_OBS
-        python TIAGo_noncausal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY --p_obs=$P_OBS
+        python TIAGo_social_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY --p_obs=$P_OBS
+        # python TIAGo_noncausal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY --p_obs=$P_OBS
         # python TIAGo_causal_plan.py --init_time=$DTOD --init_battery=$INIT_BATTERY
   - name: data
     tags: ['exp']
