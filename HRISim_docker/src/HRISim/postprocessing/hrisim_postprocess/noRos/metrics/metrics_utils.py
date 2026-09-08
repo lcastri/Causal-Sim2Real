@@ -505,7 +505,7 @@ def plot_stacked_bar_hatched(metrics_dict, title, ylabel, xTickLabel, bar_width=
 
     fig.tight_layout()
     if outdir is not None:
-        plt.savefig(f"{outdir}/{f'{tod}-{title}' if tod is not None else f'{title}'}.png", dpi=300, bbox_inches="tight")
+        plt.savefig(f"{outdir}/{f'{tod}-{title}' if tod is not None else f'{title}'}.pdf", dpi=300, bbox_inches="tight")
     else:
         plt.show()
     plt.close()
