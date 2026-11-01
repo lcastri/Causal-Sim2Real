@@ -5,7 +5,7 @@
   <meta name="description" content="A Practical Causal Framework for Autonomous Mobile Robots: From Simulation to Real-World Human Environments">
   <meta property="og:title" content="A Practical Causal Framework for Autonomous Mobile Robots: From Simulation to Real-World Human Environments"/>
   <meta property="og:description" content="Tackling the challenge of transferring simulation-learnt causal relations to the real world with minimal effort via parameter updates."/>
-  <meta property="og:url" content="https://lcastri.github.io/PeopleFlow/"/>
+  <meta property="og:url" content="https://lcastri.github.io/causal-sim2real/"/>
   <meta property="og:image" content="static/images/your_banner_image.png" />
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
@@ -32,62 +32,53 @@
           <div class="column has-text-centered">
             <h1 class="title is-3 publication-title">A Practical Causal Framework for Autonomous Mobile Robots:<br>From Simulation to Real-World Human Environments</h1>
             <div class="is-size-5 publication-authors">
-              <!-- <span class="author-block">
-                <a href="https://lcastri.github.io/" target="_blank">Luca Castri</a><sup>1</sup>,
+              <span class="author-block">
+                <a href="https://lcastri.github.io/" target="_blank">Luca Castri</a><sup>1,3</sup>,
               </span>
               <span class="author-block">
                 <a href="https://www.istc.cnr.it/en/people/gloria-beraldo" target="_blank">Gloria Beraldo</a><sup>2,3</sup>,
               </span>
               <span class="author-block">
-                <a href="https://iaslab.dei.unipd.it/people/nbellotto/about/" target="_blank">Nicola Bellotto</a><sup>2,1</sup>
-              </span> -->
+                <a href="https://iaslab.dei.unipd.it/people/nbellotto/about/" target="_blank">Nicola Bellotto</a><sup>3</sup>
+              </span>
             </div>
 
             <div class="is-size-5 publication-authors">
-              <!-- <span class="author-block"><sup>1</sup>University of Lincoln, UK</span>
-              <span class="author-block"><sup>2</sup>University of Padua, Italy</span>
-              <span class="author-block"><sup>3</sup>National Research Council of Italy</span> -->
+              <span class="author-block"><sup>1</sup>University of Lincoln, UK</span><br>
+              <span class="author-block"><sup>2</sup>National Research Council of Italy</span><br>
+              <span class="author-block"><sup>3</sup>University of Padua, Italy</span><br>
               Preprint
             </div>
 
             <div class="column has-text-centered">
               <div class="publication-links">
                 <!-- ArXiv abstract Link -->
-                <!-- <span class="link-block">
+                <span class="link-block">
                   <a href="https://arxiv.org/abs/2504.11901" target="_blank" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="ai ai-arxiv"></i>
                     </span>
                     <span>arXiv</span>
                   </a>
-                </span> -->
+                </span>
                 <!-- PDF link -->
-                <!-- <span class="link-block">
+                <span class="link-block">
                   <a href="https://arxiv.org/pdf/2504.11901" target="_blank" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fas fa-file-pdf"></i>
                     </span>
                     <span>Paper</span>
                   </a>
-                </span> -->
+                </span>
                 <!-- Github link -->
-                <!-- <span class="link-block">
+                <span class="link-block">
                   <a href="https://github.com/lcastri/causal-sim2real" target="_blank" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fab fa-github"></i>
                     </span>
                     <span>causal-sim2real</span>
                   </a>
-                </span> -->
-                <!-- Zenodo link -->
-                <!-- <span class="link-block">
-                  <a href="https://zenodo.org/records/10844902" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="ai ai-zenodo"></i>
-                    </span>
-                    <span>Dataset</span>
-                  </a>
-                </span> -->
+                </span>
               </div>
             </div>
           </div>
@@ -106,12 +97,12 @@
           <div class="content has-text-justified">
             <p>
               Causal inference has emerged as a powerful paradigm enabling robots to make safe, efficient decisions by reasoning about the ``why'' behind events. 
-              However, its real-world viability remains largely unproven, partly due to the difficulty of collecting data for inferring causal relations. 
-              This challenge is particularly relevant in environments populated by people, where robot training demands time, yet users expect the robot to be immediately operational. 
-              To this end, we tackle the challenge of transferring simulation-learnt causal relations to the real world with minimal effort. 
-              While retaining the invariant high-level causal structure, we empirically demonstrate the system adapts efficiently to real-world situations by updating only the causal model parameters with a limited set of new observations. 
-              Our results show that the parameter update enables rapid sim-to-real transfer. 
-              The framework runs efficiently onboard of a mobile robot and significantly outperforms a non-causal baseline navigating successfully and safely in complex human-shared scenarios.
+              However, its real-world application is hindered by the difficulty of collecting causal data, especially in human-populated environments 
+              where training takes time, while users expect immediate operation. To this end, we tackle the challenge of transferring simulation-learnt causal 
+              relations to the real world with minimal effort. While retaining the invariant high-level causal structure, we empirically demonstrate the system 
+              adapts efficiently to real-world situations by updating only the causal model parameters with a limited set of new observations. Our results show 
+              that the parameter update enables rapid sim-to-real transfer. The framework runs efficiently onboard of a mobile robot and significantly outperforms 
+              a non-causal baselines navigating successfully and safely in complex human-shared scenarios.
             </p>
           </div>
         </div>
@@ -120,33 +111,31 @@
   </section>
   <!-- End paper abstract -->
 
-  <section class="section hero is-small">
+<section class="section hero is-small">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column is-full">
-          <div class="content">
-            <div class="columns">
-              <div class="column is-half">
-                <div class="content has-text-justified">
-                  <h2 class="title is-4">Challenge ⚠️</h2>
-                  <p>
-                    Causal inference requires extensive data collection process to identify underlying relationships, which is often <b>safety-critical and time-prohibitive</b> on physical hardware. 
-                    <br><br>
-                    In human-populated settings like hospitals or warehouses, long-term data collection is impractical, yet users expect robots to be immediately functional. Conventional "black-box" sim-to-real methods often fail because they rely on statistical correlations that change between environments.
-                  </p>
+          <div class="content has-text-justified">
+            <h2 class="title is-4">Challenge ⚠️</h2>
+            <p>
+              Causal inference requires an extensive data collection process to identify underlying relationships, which is often <b>safety-critical and time-prohibitive</b> on physical hardware. 
+              <br><br>
+              In human-populated settings like hospitals or warehouses, long-term data collection is impractical, yet users expect robots to be immediately functional. Conventional "black-box" sim-to-real methods often fail because they rely on statistical correlations that change between environments.
+            </p>
 
-                  <h2 class="title is-4">Idea 💡</h2>
-                  <p>
-                    Our framework exploits <b>Causal Structural Invariance</b>: the principle that while environment-specific parameters change, the high-level causal mechanisms remain the same.
-                    <br><br>
-                    By transferring the <b>invariant causal structure</b> discovered in simulation and performing a rapid parameter update with limited real-world observations, we allow the robot to adapt the causality-based decision-making framework to the real-world environment.
-                    <br><br>
-                    <span>&#10145; <b>Efficient Sim-to-Real transfer with minimal real-world data.</b></span>
-                  </p>
-                </div>
+            <h2 class="title is-4">Idea 💡</h2>
+            <div class="columns is-centered">
+              <div class="column is-half">
+                <p>
+                  Our framework exploits <b>Causal Structural Invariance</b>: the principle that while environment-specific parameters change, the high-level causal mechanisms remain the same.
+                  <br>
+                  By transferring the <b>invariant causal structure</b> discovered in simulation and performing a rapid parameter update with limited real-world observations, we allow the robot to adapt the causality-based decision-making framework to the real-world environment.
+                  <br>
+                  <span>&#10145; <b>Efficient Sim-to-Real transfer with limited real-world data.</b></span>
+                </p>
               </div>
               <div class="column is-half">
-                <img src="static/images/intro.png" alt="Example" style="max-width: 100%; height: auto;">
+                <img src="static/images/intro.png" alt="Causal Structural Invariance Overview" style="max-width: 100%; height: auto;">
               </div>
             </div>
           </div>
@@ -160,14 +149,10 @@
       <h2 class="title is-4">Causal Robot Framework</h2>
       <div class="content has-text-justified">
         <div class="content has-text-justified">
-          <p> This end-to-end framework was adapted from the original 
-              Causality-based Decision-Making Framework.
-              <!-- <a href="https://lcastri.github.io/PeopleFlow/" target="_blank">Causality-based Decision-Making Framework</a>.  -->
+          <p> This end-to-end framework was adapted from the original <img src="static/images/icon.png" alt="Icon" style="height: 23px; vertical-align: middle;"> 
+            <a href="https://lcastri.github.io/PeopleFlow/" target="_blank" class="mylink">Causality-based Decision-Making Framework</a>.
               The core of the latter consists of three interconnected pipelines: data extraction, learning, and inference.
           </p> 
-          <p>
-            <img src="static/images/causal-inference-approach.svg" alt="Causal Decision-Making Framework" style="width: 100%;">
-          </p>
           <p>
             <b>Data Extraction Pipeline:</b> The data extraction pipeline continuously gathers information about the robot, humans, and contextual factors from the environment. 
             The collected data is then preprocessed through subsampling to manage volume and discretisation to prepare it for the learning 
@@ -176,9 +161,8 @@
           <p>
             <b>Learning Pipeline:</b> The learning pipeline is responsible for discovering the underlying causal relationships from the processed data and then 
             learning the parameters of the model. It uses a causal discovery method, such as J-PCMCI+ 
-            (from CausalFlow),
-            <!-- (from <img src="static/images/causalflow-icon-color.png" alt="CausalFlow icon" style="height: 23px; vertical-align: middle;"> 
-            <a href="https://github.com/lcastri/causalflow" target="_blank" class="mylink">CausalFlow</a>),  -->
+            (from <img src="static/images/causalflow-icon-color.png" alt="CausalFlow icon" style="height: 23px; vertical-align: middle;"> 
+            <a href="https://github.com/lcastri/causalflow" target="_blank" class="mylink">CausalFlow</a>),
             to identify the causal structure from time-series data containing contextual variables and a 
             Maximum Likelihood Estimation (MLE) to estimate the Conditional Probability Distributions (CPDs) 
             for each node in the discovered causal graph.
@@ -190,32 +174,39 @@
             specifically the battery consumption and people density. These estimates are incorporated into a heuristic that guides the 
             A* algorithm to find an optimal path and decide whether to execute or abort the task.
           </p>
-          <h3 class="title is-6">Simulation-Based Learning</h3>
-          <p>
-            To facilitate rapid deployment, our framework leverages the concept of <b>causal structural invariance</b>. 
-            The core assumption is that high-level causal mechanisms learnt in simulation remain valid in the real world, even though specific internal parameters, 
-            such as exact probabilities of congestion or battery discharge rates, are environment-dependent. 
-            To learn this invariant structure safely and efficiently, we utilise the 
-            PeopleFlow
-            <!-- <a href="https://github.com/lcastri/PeopleFlow" target="_blank" class="mylink">PeopleFlow</a>  -->
-            simulator to model context-driven human-robot spatial interactions 
-             alongside the robot's internal dynamics, such as battery consumption influenced by velocity and unexpected obstacles.
-          </p>
-          <h3 class="title is-6">Real-World Adaptation via Data-Efficient Update</h3>
-          <p>
-            To transfer the simulation-trained causal model to the real world, we adopt a data-efficient fine-tuning strategy. 
-            We equip the physical robot with the invariant causal graph already learnt in simulation. 
-          </p>
-          <p>
-            The robot then undergoes a brief observational phase to record real-world contextual drivers (e.g., location, time) and their resulting effects on system variables (e.g., actual crowd density). 
-            Because the causal dependencies are already fixed by the invariant graph, we skip the computationally expensive structure learning phase. 
-            Instead, we perform a rapid <b>parameter update</b> using MLE on this limited real-world data to recalibrate the CPDs. 
-            This allows the robot to immediately adapt to the specific crowd behaviours of its new physical venue with minimal effort.
-          </p>
+          <div class="columns is-centered">
+            <div class="column is-half">
+              <h3 class="title is-6">Simulation-Based Learning</h3>
+              <p>
+                To facilitate rapid deployment, our framework leverages the concept of <b>causal structural invariance</b>. 
+                The core assumption is that high-level causal mechanisms learnt in simulation remain valid in the real world, even though specific internal parameters, 
+                such as exact probabilities of congestion or battery discharge rates, are environment-dependent. 
+                To learn this invariant structure safely and efficiently, we utilise the 
+                <a href="https://github.com/lcastri/PeopleFlow" target="_blank" class="mylink">PeopleFlow</a> 
+                simulator to model context-driven human-robot spatial interactions 
+                alongside the robot's internal dynamics, such as battery consumption influenced by velocity and unexpected obstacles.
+              </p>
+              <h3 class="title is-6">Real-World Adaptation via Data-Efficient Update</h3>
+              <p>
+                To transfer the simulation-trained causal model to the real world, we adopt a data-efficient fine-tuning strategy. 
+                We equip the physical robot with the invariant causal graph already learnt in simulation. 
+              </p>
+              <p>
+                The robot then undergoes a brief observational phase to record real-world data. 
+                Because the causal dependencies are already fixed by the invariant graph, we skip the computationally expensive structure learning phase. 
+                Instead, we perform a rapid <b>parameter update</b> using MLE on this limited real-world data to recalibrate the CPDs. 
+                This allows the robot to immediately adapt to the specific crowd behaviours of its new physical venue with minimal effort.
+              </p>
+            </div>
+            <div class="column is-half">
+                <img src="static/images/approach.svg" alt="Causal Decision-Making Framework" style="width: 100%;">
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
+
 
   <section class="section hero is-small is-light">
     <div class="container is-max-desktop">
@@ -224,28 +215,33 @@
           <h2 class="title is-4">Experimental Setup</h2>
           <div class="content">
             <p>
-            This section details the experimental setup that we employ in our simulation and real-world evaluation strategies.
-            <br><br>
-            <b>Objective:</b> To evaluate the framework's navigation performance in simulation and reality, alongside its sim-to-real adaptability and real-time viability on a TIAGo robot.
-            <br><br>
-            <b>Scenarios:</b> We evaluate two social contexts that exhibit distinct human spatial behaviours:
+              <b>Objective:</b> To evaluate the framework's navigation performance in simulation and reality, alongside its sim-to-real adaptability and real-time viability on a TIAGo robot.
+              <br><br>
+              <b>Scenarios:</b> Four social scenarios across two environments:
+            </p>
             <ul>
-              <li><b>Poster Session (S1):</b> Participants queuing in a corridor to view posters.</li>
-              <li><b>Buffet Event (S2):</b> Small groups gathering in a kitchen area to converse, creating irregular, dense obstacles.</li>
+              <li><b>Conference:</b> Poster session (S1), with queues forming along a main corridor; buffet event (S2), where groups gather around food stations.</li>
+              <li><b>Airport:</b> Passenger crowds queuing at baggage reclaim belts upon flight arrivals (S3 and S4).</li>
             </ul>
-            In both scenarios, the robot must navigate through the context-dependent crowds to reach a designated goal.
-            <br><br>
-            <b>Baseline Method:</b> The standard ROS~1 <code>move_base</code>, using an A<sup>*</sup> global planner with shortest-path heuristic for high-level routing, and TIAGo's default <code>TEB</code> local planner for reactive obstacle avoidance. Max linear speed $0.5$~m/s.
-            <br><br>
-            <b>Hypotheses:</b>
+            <p>
+              Across all scenarios, the robot must navigate through the context-dependent crowds to reach a designated goal.
+              <br><br>
+              <b>Baselines:</b> Standard ROS~1 <code>move_base</code> with shortest-path A* (base), and a socially-aware variant integrating human proxemic costs into path planning (social), both using TIAGo's default <code>TEB</code> local planner (max speed 0.5 m/s).
+              <br><br>
+              <b>Hypotheses:</b>
+            </p>
             <ul>
-              <li><b>Effectiveness:</b> The system yields safer paths and higher task success rates than the baseline across both simulated and physical environments.</li>
-              <li><b>Adaptability:</b> The framework adapts to the real world via invariant causal structure transfer.</li>
+              <li><b>Effectiveness:</b> The system yields safer paths and higher task success rates than the baselines across both simulated and physical environments.</li>
+              <li><b>Adaptability & Generalization:</b> The invariant causal structure transfers effectively to new topological layouts with unseen human activities (sim-to-sim) and physical environments (sim-to-real) through lightweight parameter adaptation, avoiding structural discovery from scratch.</li>
               <li><b>Efficiency:</b> The system is efficient, utilising a light-data parameter update process for rapid real-world adaptation and performing causal inference fast enough for real-time onboard execution.</li>
             </ul>
-            <b>Metrics:</b> Task Success (binary), Safety (human-robot proxemics compliance), Run time (inference latency).
+            <p>
+              <b>Metrics:</b> Task Success (binary), Safety (human-robot proxemics compliance), Inference Time.
+            </p>
           </div>
         </div>
+      </div>
+    </div>
   </section>
 
   <section class="section hero is-small">
@@ -277,9 +273,8 @@
           </p>
           <p>
             We then fed this time-series data into the J-PCMCI+ causal discovery algorithm via 
-            <!-- <img src="static/images/causalflow-icon-color.png" alt="CausalFlow icon" style="height: 23px; vertical-align: middle;"> 
-            <a href="https://github.com/lcastri/causalflow" target="_blank" class="mylink">CausalFlow</a>,  -->
-            CausalFlow,
+            <img src="static/images/causalflow-icon-color.png" alt="CausalFlow icon" style="height: 23px; vertical-align: middle;"> 
+            <a href="https://github.com/lcastri/causalflow" target="_blank" class="mylink">CausalFlow</a>, 
             which confirmed our hypothesised causal relationships.
           </p>
         </div>
@@ -295,80 +290,162 @@
       <div class="columns is-centered">
         <div class="column is-full">
 
-          <h2 class="title is-4">Simulation Experiments</h2>
+          <h2 class="title is-4">Simulation Results</h2>
           <div class="content">
             <p>
-              Before deploying to the physical robot, we rigorously tested our causal framework in the <b>PeopleFlow</b> simulator. In both the poster session (<b>S1</b>) and the buffet event (<b>S2</b>), we aimed to validate two main capabilities: how well the robot navigates around dynamic crowds, and how accurately it predicts its internal state (like battery drain).
+              This section presents the first stage of our experimental evaluation, focusing on simulation results. Specifically, we validate the navigation performance of our proposed causality-enhanced framework and demonstrate that the causal model outperforms a standard Bayesian network for inference tasks.
+            </p>
+            <p>
+              To assess the effectiveness of our path planning and task execution, we evaluated the robot's navigation behavior using <a href="https://github.com/lcastri/PeopleFlow" target="_blank" class="mylink">PeopleFlow</a>. A topological map was employed to facilitate both TIAGo's and the simulated humans' spatial navigation.
+            </p>
+            
+            <!-- Bottom Two Columns: (a) Conference & (b) Airport -->
+            <div class="columns">
+              <!-- Left Column: Conference Scenarios (a) -->
+              <div class="column is-6">
+                <div class="box p-3 h-100">
+                  <!-- Conference Topological Map on top -->
+                  <div class="has-text-centered mb-3">
+                    <img src="static/images/sim-env-conference.png" alt="Conference Topological Map with Waypoints" style="max-width: 100%; height: auto;">
+                    <p class="is-size-7 has-text-grey mt-1"><b>Conference:</b> Topological map with navigation waypoints (yellow nodes).</p>
+                  </div>
+                  <div class="has-text-centered mb-2">
+                    <img src="static/images/sim-examples-conference.svg" alt="Conference Scenarios S1 and S2" style="max-width: 100%; height: auto;">
+                  </div>
+                  <div class="has-text-centered mt-3">
+                    <h3 class="title is-6 mb-1">(a) Conference</h3>
+                    <p class="is-size-7 has-text-grey">
+                      <b>S1 (Poster Session):</b> Queues forming along a main corridor.<br>
+                      <b>S2 (Buffet Event):</b> Groups gathering around food stations.<br>
+                      <em>Shown: 3D snapshots, baseline shortest paths, and causal proactive navigation.</em>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Airport Scenarios (b) -->
+              <div class="column is-6">
+                <div class="box p-3 h-100">
+                  <!-- Airport Topological Map placeholder on top -->
+                  <div class="has-text-centered mb-3">
+                    <img src="static/images/sim-env-airport.png" alt="Airport Topological Map with Waypoints" style="max-width: 100%; height: auto;">
+                    <p class="is-size-7 has-text-grey mt-1"><b>Airport:</b> Topological map with navigation waypoints (yellow nodes).</p>
+                  </div>
+                  <div class="has-text-centered mb-2">
+                    <img src="static/images/sim-examples-airport.svg" alt="Airport Scenarios S3 and S4" style="max-width: 100%; height: auto;">
+                  </div>
+                  <div class="has-text-centered mt-3">
+                    <h3 class="title is-6 mb-1">(b) Airport</h3>
+                    <p class="is-size-7 has-text-grey">
+                      <b>S3 & S4 (Baggage Reclaim):</b> Passenger crowds queuing upon flight arrivals.<br>
+                      <em>Shown: 3D snapshots, baseline shortest paths, and causal clear routes.</em>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p>
+              To test the sim-to-sim transfer capabilities, we evaluated whether the invariant causal graph structure learned from the conference scenarios (\(\text{S1}\) and \(\text{S2}\)) could be directly applied to a completely new, unseen simulated airport environment (\(\text{S3}\) and \(\text{S4}\)). The airport model was adapted using a 2-minute observational data window to recalibrate the tabular CPD parameters over the invariant structure, mirroring the real-world adaptation protocol.
             </p>
           </div>
 
           <h3 class="title is-6">Navigation Performance</h3>
           <div class="content">
             <p>
-              We evaluated the system across 200 navigation tasks per scenario. The causal framework showcased massive improvements over the baseline:
+              We evaluated the framework against the base and social baselines across 200 simulated navigation trials per scenario.
             </p>
             <ul>
-              <li><b>Task Success:</b> In the poster session, the causal planner bumped the success rate from 41.5% to <b>93.5%</b>. In the highly chaotic buffet scenario, the baseline failed 80% of the time, while our causal approach maintained an <b>88%</b> success rate.</li>
-              <li><b>Completion Rate:</b> Even when the baseline failed, it usually did so midway through the route (achieving median completion rates of just 55% in S1 and 42% in S2). In contrast, our causal approach consistently navigated the entire path, achieving a perfect median completion rate of <b>100%</b> in both scenarios.</li>
-              <li><b>Social Safety:</b> The baseline consistently invaded humans' "<b>Social</b>" space. Because our framework anticipates crowds and avoids them, it shifted the robot's operating distance safely into the "<b>Public</b>" zone.</li>
+              <li><b>Task Success:</b> For both the Conference and Airport domains, the causal planner consistently outperformed the baselines across all scenarios (\(\text{S1}\), \(\text{S2}\), \(\text{S3}\), and \(\text{S4}\)), confirming parameter recalibration across distinct topologies and crowd dynamics via lightweight tabular CPD adaptation.</li>
+              <li><b>Proxemic Compliance:</b> In both environments, while all methods operate mainly within the "Public" zone (\(> 3.6\text{ m}\)), the causal planner minimizes personal and social space intrusions by proactively taking detours.</li>
             </ul>
+
+            <!-- Two Columns: (a) Conference & (b) Airport -->
             <div class="columns">
-              <div class="column is-third">
-                <div class="has-text-centered">
-                  <img src="static/images/exp-sim-successfailure.svg" alt="Causal Graph" style="max-width: 90%; height: auto;">          
-                  <b>Success-Failure Rate</b>
+              
+              <!-- Left Column: (a) Conference -->
+              <div class="column is-6">
+                <div class="box p-3 h-100">
+                  <div class="has-text-centered mb-3">
+                    <img src="static/images/exp-sim-conference-successfailure-revised.svg" alt="Conference Success-Failure Rate" style="max-width: 100%; height: auto;">
+                    <p class="is-size-7 has-text-grey mt-1"><b>Success-Failure Rate (Conference)</b></p>
+                  </div>
+                  <div class="has-text-centered mb-2">
+                    <img src="static/images/exp-sim-conference-proxemics-revised.png" alt="Conference Human-Robot Proxemic Compliance" style="max-width: 100%; height: auto;">
+                    <p class="is-size-7 has-text-grey mt-1"><b>Human-Robot Proxemic Compliance (Conference)</b></p>
+                  </div>
+                  <div class="has-text-centered mt-3">
+                    <h3 class="title is-6 mb-1">(a) Conference</h3>
+                  </div>
                 </div>
               </div>
-              <div class="column is-third">
-                <div class="has-text-centered">
-                  <img src="static/images/exp-sim-completion-perc.svg" alt="Causal Graph" style="max-width: 100%; height: auto;">          
-                  <b>Completion Rate</b>
+
+              <!-- Right Column: (b) Airport -->
+              <div class="column is-6">
+                <div class="box p-3 h-100">
+                  <div class="has-text-centered mb-3">
+                    <img src="static/images/exp-sim-airport-successfailure-revised.svg" alt="Airport Success-Failure Rate" style="max-width: 100%; height: auto;">
+                    <p class="is-size-7 has-text-grey mt-1"><b>Success-Failure Rate (Airport)</b></p>
+                  </div>
+                  <div class="has-text-centered mb-2">
+                    <img src="static/images/exp-sim-airport-proxemics-revised.png" alt="Airport Human-Robot Proxemic Compliance" style="max-width: 100%; height: auto;">
+                    <p class="is-size-7 has-text-grey mt-1"><b>Human-Robot Proxemic Compliance (Airport)</b></p>
+                  </div>
+                  <div class="has-text-centered mt-3">
+                    <h3 class="title is-6 mb-1">(b) Airport</h3>
+                  </div>
                 </div>
               </div>
-              <div class="column is-third">
-                <div class="has-text-centered">
-                  <img src="static/images/exp-sim-proxemics.svg" alt="Causal Graph" style="max-width: 100%; height: auto;">          
-                  <b>Proxemics</b>
-                </div>
-              </div>
+
+            </div>
+
+            <!-- Figure Caption -->
+            <div class="content has-text-centered mt-4">
+              <p class="is-size-7 has-text-grey">
+                <b>Figure 5:</b> Navigation performance across 200 trials per method in the simulated Conference (a) and Airport (b) environments. (Top) Success and failure distributions for base, social, and causal planners. (Bottom) Human-robot proxemic compliance distributions across Hall's proxemic zones: Intimate (red), Personal (orange), Social (blue), and Public (green)[cite: 7].
+              </p>
             </div>
           </div>
 
-          <h3 class="title is-6">The Confounded Battery Problem</h3>
-          <div class="content">
-            <p>
-              A major advantage of causal reasoning is its ability to separate true cause-and-effect from spurious correlations. To prove this, we tested the robot's ability to predict its battery consumption.
-            </p>
-            <p>
-              Standard Bayesian methods often fail in the presence of <strong>unobserved confounders</strong>, such as unexpected obstacles (O)—like a dropped backpack—that 
-              force the robot to brake and accelerate, influencing both its speed (S) and its battery consumption (L).
-            </p>
-            <p>
-              While Bayesian inference introduces bias by conditioning on speed:
-              $$P(L_t \mid S_t) = \sum P(L_t \mid S_t,~O_t) P(O_t \mid S_t)$$
-              
-              Our causal engine uses the <strong>do-operator</strong> to simulate intervention, adjusting for the confounder:
-              $$P(L_t \mid do(S_t)) = \sum P(L_t \mid S_t,~O_t) P(O_t)$$
-            </p>
-            <p>
-              We compared both methods on a standard 60 m navigation task where the robot operates at a maximum speed of 0.5 m/s. 
-              We posed the specific query: <i>"What is the battery consumption if the robot travels at maximum speed?"</i> assuming a fixed prior probability of an unexpected obstacle obstructing the path. 
-              When generalising these tests across environments with varying obstacle probabilities (10% to 50%), the causal approach consistently outperformed the baseline, reducing the estimation error by a <strong>factor of three</strong> compared to the Bayesian network.
-            </p>
-            <div class="columns">
-              <div class="column is-one-third">
-                <div class="has-text-centered">
-                  <br>
-                  <img src="static/images/exp-sim-backpack.png" alt="Confounded Battery Problem" style="max-width: 91%; height: auto;">          
-                </div>
-              </div>
-              <div class="column is-two-thirds">
-                <div class="has-text-centered">
-                  <img src="static/images/exp-sim-battery.png" alt="Confounded Battery Problem" style="max-width: 100%; height: auto;">          
-                </div>
+          <div class="columns">
+            <div class="column is-half">
+              <h3 class="title is-6">Causal vs. Bayesian Prediction</h3>
+              <div class="content">
+                <p>
+                  A core advantage of our framework is its ability to disentangle true causation from spurious correlation, which we demonstrate via a confounded inference task: predicting battery consumption (\(L\)). The selected speed (\(S\)) directly affects \(L\), but this relationship is confounded by unexpected obstacles (\(O\)).
+                </p>
+                <ul>
+                  <li>
+                    <b>Standard Bayesian Inference:</b> Estimates depletion probability based on observed speed:
+                    <br>
+                    $$P(L \mid S) = \sum P(L \mid S, O) P(O \mid S)$$
+                    <br>
+                    This approach implicitly introduces bias due to confounding obstacles (\(O\)).
+                  </li>
+                  <li>
+                    <b>Causal Engine (do-operator):</b> Uses the do-operator to predict the causal effect of a hypothetical speed on battery consumption, regardless of any obstacle:
+                    <br>
+                    $$P(L \mid \text{do}(S)) = \sum P(L \mid S, O) P(O)$$
+                    <br>
+                    This adjusts for the confounder \(O\) by marginalizing over its prior distribution rather than its conditional one.
+                  </li>
+                </ul>
               </div>
             </div>
+            <div class="column is-half">
+              <div class="has-text-centered my-4">
+                <img src="static/images/exp-sim-battery-accuracy.svg" alt="Mean Absolute Error of Bayesian and causal battery predictions" style="max-width: 100%; height: auto;">
+                <p class="is-size-7 has-text-grey"><em>Mean Absolute Error (MAE) of Bayesian and causal battery predictions for varying obstacle probabilities</em></p>
+              </div>
+            </div> 
           </div>
+                            <p>
+                  To evaluate these approaches, we ran simulations where the robot performed a navigation task at a maximum speed \(S_{\text{max}} = 0.5\text{ m/s}\) while varying the probability of encountering unexpected obstacles \(P(O)\) from \(10\%\) to \(50\%\) in steps of \(10\%\). 
+                </p>
+
+                <p>
+                  As shown in evaluation results, the causal prediction consistently yielded a lower Mean Absolute Error (MAE) across all \(P(O)\) values, demonstrating that the causal model is significantly more robust within confounded environments.
+                </p>
         </div>
       </div>
     </div>
