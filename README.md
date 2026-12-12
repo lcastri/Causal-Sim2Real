@@ -50,7 +50,7 @@ The causal approach correctly identified the corridor as congested and chose a l
 
 Data from the social event (kitchen) was used to further update the model. The kitchen waypoint showed a higher concentration of people.
 
-![S2 map](static/images/S2-map.png)
+![S2 map](https://github.com/lcastri/causal-sim2real/blob/website/static/images/S2-map.png)
 
 #### Inference
 
